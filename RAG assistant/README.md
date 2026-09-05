@@ -76,7 +76,8 @@ Storage-related (for data workflow):
 RAG assistant/
 ├── app.py
 ├── requirements.txt
-└── .env  (local only, do not commit)
+├── .env.example  (template, committed)
+└── .env          (your real values, local only)
 ```
 
 ## How it works
@@ -94,6 +95,7 @@ RAG assistant/
 
 ```bash
 cd "RAG assistant"
+cp .env.example .env   # then fill in your Azure values
 python3 -m pip install -r requirements.txt
 python3 app.py --query "Where will the opening ceremony be held?"
 ```
