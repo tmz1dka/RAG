@@ -73,7 +73,7 @@ Storage-related (for data workflow):
 ## Project structure
 
 ```text
-RAG assistant/
+.
 ├── app.py
 ├── requirements.txt
 ├── .env.example  (template, committed)
@@ -94,7 +94,6 @@ RAG assistant/
 ## Run locally
 
 ```bash
-cd "RAG assistant"
 cp .env.example .env   # then fill in your Azure values
 python3 -m pip install -r requirements.txt
 python3 app.py --query "Where will the opening ceremony be held?"
