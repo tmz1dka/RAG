@@ -1,0 +1,4 @@
+# Verified against these versions; newer patch/minor releases should work.
+openai>=1.40,<3
+azure-search-documents>=11.5.0,<12
+azure-core>=1.30,<2
