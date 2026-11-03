@@ -280,10 +280,12 @@ def main() -> int:
     encoder = tiktoken.get_encoding("cl100k_base")
     all_chunks: list[dict] = []
 
-    print(
-        f"{'DOCUMENT':<34} {'PAGES':>6} {'ARTS':>6} {'CHUNKS':>7} "
-        f"{'TOC':>5} {'CHANGED':>8} {'MED TOK':>8}"
-    )
+    quiet = bool(args.show)
+    if not quiet:
+        print(
+            f"{'DOCUMENT':<34} {'PAGES':>6} {'ARTS':>6} {'CHUNKS':>7} "
+            f"{'TOC':>5} {'CHANGED':>8} {'MED TOK':>8}"
+        )
     for entry in manifest["documents"]:
         path = DATA_DIR / entry["local_name"]
         doc = pymupdf.open(path)
@@ -310,23 +312,40 @@ def main() -> int:
         toks = sorted(c["token_count"] for c in doc_chunks)
         median = toks[len(toks) // 2] if toks else 0
         changed = sum(1 for c in doc_chunks if c["changed_in_issue"])
-        print(
-            f"{entry['local_name']:<34} {doc.page_count:>6} {len(articles):>6} "
-            f"{len(doc_chunks):>7} {stats.get('toc_entries_dropped', 0):>5} "
-            f"{changed:>8} {median:>8}"
-        )
+        if not quiet:
+            print(
+                f"{entry['local_name']:<34} {doc.page_count:>6} {len(articles):>6} "
+                f"{len(doc_chunks):>7} {stats.get('toc_entries_dropped', 0):>5} "
+                f"{changed:>8} {median:>8}"
+            )
         all_chunks.extend(doc_chunks)
 
-    missing = [c["id"] for c in all_chunks if not c["article"]]
-    print(f"\nTOTAL: {len(all_chunks)} chunks, {len(missing)} without an article number")
-    print(f"Changed in current issue: {sum(1 for c in all_chunks if c['changed_in_issue'])}")
-    print(f"Containing non-binding text: {sum(1 for c in all_chunks if c['has_nonbinding'])}")
+    if not quiet:
+        missing = [c["id"] for c in all_chunks if not c["article"]]
+        print(f"\nTOTAL: {len(all_chunks)} chunks, {len(missing)} without an article number")
+        print(f"Changed in current issue: {sum(1 for c in all_chunks if c['changed_in_issue'])}")
+        print(f"Containing non-binding text: {sum(1 for c in all_chunks if c['has_nonbinding'])}")
 
     if args.show:
-        for chunk in (c for c in all_chunks if c["article"] == args.show):
-            print(f"\n--- {chunk['id']} (p{chunk['page_start']}, {chunk['token_count']} tok) ---")
-            print(f"title: {chunk['article_title']}")
-            print(chunk["content"][:1500])
+        matches = [c for c in all_chunks if c["article"] == args.show]
+        if not matches:
+            print(f"No article {args.show!r} found.")
+        for chunk in matches:
+            flags = []
+            if chunk["changed_in_issue"]:
+                flags.append("CHANGED-THIS-ISSUE")
+            if chunk["has_nonbinding"]:
+                flags.append("CONTAINS-NON-BINDING")
+            print(
+                f"\n--- {chunk['document']}\n"
+                f"    Article {chunk['article']}"
+                f"{' — ' + chunk['article_title'] if chunk['article_title'] else ''}\n"
+                f"    p{chunk['page_start']}"
+                f"{'-' + str(chunk['page_end']) if chunk['page_end'] != chunk['page_start'] else ''}"
+                f", part {chunk['part']}, {chunk['token_count']} tokens"
+                f"{'  [' + ', '.join(flags) + ']' if flags else ''}"
+            )
+            print(f"\n{chunk['content']}")
 
     if not args.summary and not args.show:
         with CHUNKS_PATH.open("w", encoding="utf-8") as handle:
