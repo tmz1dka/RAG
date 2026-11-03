@@ -1,4 +1,12 @@
-# Verified against these versions; newer patch/minor releases should work.
+# Azure clients
 openai>=1.40,<3
 azure-search-documents>=11.5.0,<12
 azure-core>=1.30,<2
+azure-storage-blob>=12.19,<13
+
+# Ingestion: PDF text extraction and token-accurate chunk sizing
+pymupdf>=1.24,<2
+tiktoken>=0.7,<1
+
+# Evaluation: bootstrap confidence intervals
+numpy>=1.26,<3

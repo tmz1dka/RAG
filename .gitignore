@@ -1,3 +1,8 @@
 .env
 __pycache__/
 *.pyc
+.venv/
+
+# Source regulation PDFs are FIA copyright — reproduce them with
+# scripts/download_regs.py instead of committing them.
+data/
