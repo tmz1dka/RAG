@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Olympics 2026 RAG assistant (Azure OpenAI + Azure AI Search).
+"""FIA Formula 1 Regulations RAG assistant (Azure OpenAI + Azure AI Search).
 
-This script is intentionally small and practical:
-- Reads credentials and deployment names from `.env`
-- Retrieves relevant chunks from an Azure AI Search index
-- Sends grounded context to an Azure OpenAI chat deployment
-- Returns an answer with source references
+Answers questions about the 2026 F1 Regulations from the published FIA
+documents, citing the article number and issue an answer came from.
 
-It supports both single-shot queries and an interactive CLI loop.
+Why citations drive the design: the FIA revises these documents constantly —
+Section C reached Issue 21 during 2026 — so "what does the rulebook say" is
+only answerable against a known issue. A model's own recollection blends
+seasons; a retrieved article does not.
+
+Retrieval runs over article-aware chunks built by scripts/parse_regs.py, so
+every hit carries its section, article number and page.
+
+Supports both single-shot queries and an interactive CLI loop.
 """
 
 from __future__ import annotations
@@ -58,15 +63,58 @@ class AppConfig:
     default_max_output_tokens: int
 
 
+# Citation metadata written by scripts/create_index.py. Requested from the
+# index only when present, so the app still runs against a simpler schema.
+CITATION_FIELDS = (
+    "document",
+    "section",
+    "doc_type",
+    "issue",
+    "article",
+    "article_title",
+    "page_start",
+    "changed_in_issue",
+    "has_nonbinding",
+)
+
+
 @dataclass
 class RetrievedChunk:
-    """A normalized search hit used to build context and show sources."""
+    """A normalized search hit used to build context and show sources.
+
+    The citation fields matter as much as the text: an answer about the
+    regulations is only checkable if it names the article and the published
+    issue it came from.
+    """
 
     content: str
     title: Optional[str]
     source: Optional[str]
     score: Optional[float]
     reranker_score: Optional[float]
+    document: Optional[str] = None
+    article: Optional[str] = None
+    article_title: Optional[str] = None
+    page_start: Optional[int] = None
+    issue: Optional[int] = None
+    changed_in_issue: bool = False
+    has_nonbinding: bool = False
+
+    @property
+    def citation(self) -> str:
+        """Human-readable source reference, e.g. 'Section B [Sporting], Art. B1.8.6, p.13'."""
+
+        parts: list[str] = []
+        if self.document:
+            # "2026 F1 Regulations — Section B [Sporting]" -> "Section B [Sporting]"
+            parts.append(self.document.split("—")[-1].strip())
+        if self.article:
+            parts.append(f"Art. {self.article}")
+        if self.page_start:
+            parts.append(f"p.{self.page_start}")
+        if self.issue:
+            parts.append(f"Iss {self.issue:02d}")
+        return ", ".join(parts) if parts else (self.title or "Unknown source")
 
 
 def load_dotenv_if_present(dotenv_path: Path) -> None:
@@ -170,7 +218,7 @@ def _first_contains_match(
     return None
 
 
-class OlympicsRAG:
+class F1RegsRAG:
     """End-to-end RAG workflow: retrieval, grounding, and answer generation."""
 
     def __init__(self, cfg: AppConfig) -> None:
@@ -200,6 +248,7 @@ class OlympicsRAG:
         index = self.search_index_client.get_index(self.cfg.azure_search_index)
         fields = index.fields
         field_names = [field.name for field in fields]
+        self.available_fields = set(field_names)
         vector_candidates = [
             "text_vector",
             "content_vector",
@@ -296,7 +345,9 @@ class OlympicsRAG:
         )
         return response.data[0].embedding
 
-    def _search_hybrid(self, query: str, top_k: int) -> list[RetrievedChunk]:
+    def _search_hybrid(
+        self, query: str, top_k: int, odata_filter: Optional[str] = None
+    ) -> list[RetrievedChunk]:
         """Run hybrid retrieval (keyword + vector) against Azure AI Search."""
 
         embedding = self._embed_query(query)
@@ -311,6 +362,11 @@ class OlympicsRAG:
             select_fields.append(self.cfg.search_title_field)
         if self.cfg.search_source_field:
             select_fields.append(self.cfg.search_source_field)
+        # Citation metadata, present on the regulations index. Requesting a
+        # field the index lacks is an error, so only ask for what exists.
+        select_fields.extend(
+            name for name in CITATION_FIELDS if name in self.available_fields
+        )
 
         kwargs: dict[str, Any] = {
             "search_text": query,
@@ -318,6 +374,8 @@ class OlympicsRAG:
             "select": list(dict.fromkeys(select_fields)),
             "vector_queries": [vector_query],
         }
+        if odata_filter:
+            kwargs["filter"] = odata_filter
         if self.cfg.azure_search_semantic_config:
             kwargs["query_type"] = "semantic"
             kwargs["semantic_configuration_name"] = (
@@ -367,6 +425,13 @@ class OlympicsRAG:
                     reranker_score=(
                         float(reranker_score) if reranker_score is not None else None
                     ),
+                    document=doc.get("document"),
+                    article=doc.get("article"),
+                    article_title=doc.get("article_title"),
+                    page_start=doc.get("page_start"),
+                    issue=doc.get("issue"),
+                    changed_in_issue=bool(doc.get("changed_in_issue")),
+                    has_nonbinding=bool(doc.get("has_nonbinding")),
                 )
             )
         return hits
@@ -384,16 +449,20 @@ class OlympicsRAG:
         used = 0
 
         for idx, hit in enumerate(hits, start=1):
-            title = hit.title or "Untitled"
-            source = hit.source or "Unknown source"
             content = self._squash_whitespace(hit.content)
 
-            block = (
-                f"[{idx}]\n"
-                f"Title: {title}\n"
-                f"Source: {source}\n"
-                f"Content: {content}\n"
-            )
+            # The article number goes into the prompt, not just the printed
+            # source list, so the model can cite the rule rather than a blob.
+            lines = [f"[{idx}]", f"Source: {hit.citation}"]
+            if hit.article_title:
+                lines.append(f"Heading: {hit.article_title}")
+            if hit.has_nonbinding:
+                lines.append(
+                    "Note: this article contains text the FIA marks as "
+                    "non-binding and non-regulatory."
+                )
+            lines.append(f"Content: {content}")
+            block = "\n".join(lines) + "\n"
             if used + len(block) <= max_chars:
                 sections.append(block)
                 used += len(block)
@@ -412,17 +481,26 @@ class OlympicsRAG:
         """Generate a grounded answer from the retrieved context."""
 
         system_prompt = (
-            "You are a helpful assistant for the 2026 Winter Olympics in Italy. "
-            "Answer only from the provided context. "
-            "If the context is insufficient, say you do not know. "
-            "When you use facts, cite source blocks like [1], [2]."
+            "You answer questions about the FIA Formula 1 Regulations using only "
+            "the provided extracts from the published regulations.\n"
+            "- Cite the article number for every claim, e.g. 'Article B1.8.6', "
+            "alongside the block reference like [1].\n"
+            "- Quote or closely paraphrase the regulation's wording; precise "
+            "wording is the point in a rulebook.\n"
+            "- If the extracts do not cover the question, say so plainly and "
+            "state what is missing. Do not answer from general knowledge about "
+            "Formula 1 — the regulations change between issues and your own "
+            "recollection of them is not reliable.\n"
+            "- Never present text marked non-binding as if it were a rule.\n"
+            "- Questions about race results, driver salaries, team strategy or "
+            "opinion are not answerable from the regulations. Say that."
         )
         user_prompt = (
             f"Question:\n{question}\n\n"
-            f"Context:\n{context}\n\n"
+            f"Regulation extracts:\n{context}\n\n"
             "Rules:\n"
-            "- Do not invent facts.\n"
-            "- Keep citations in the answer.\n"
+            "- Do not invent facts or article numbers.\n"
+            "- Cite the article number for each claim.\n"
             "- If unknown, state exactly what is missing."
         )
 
@@ -439,7 +517,12 @@ class OlympicsRAG:
         return answer.strip()
 
     def ask(
-        self, question: str, top_k: Optional[int] = None, max_context_chars: Optional[int] = None
+        self,
+        question: str,
+        top_k: Optional[int] = None,
+        max_context_chars: Optional[int] = None,
+        doc_type: Optional[str] = None,
+        article: Optional[str] = None,
     ) -> tuple[str, list[RetrievedChunk]]:
         """Answer a user question and return both answer text and source hits."""
 
@@ -450,7 +533,15 @@ class OlympicsRAG:
         k = top_k or self.cfg.default_top_k
         context_budget = max_context_chars or self.cfg.default_max_context_chars
 
-        hits = self._search_hybrid(query, top_k=k)
+        clauses: list[str] = []
+        if doc_type:
+            clauses.append(f"doc_type eq '{doc_type}'")
+        if article:
+            # Prefix match so --article B1.8 also returns B1.8.1, B1.8.2, ...
+            clauses.append(f"search.ismatch('{article}*', 'article')")
+        odata_filter = " and ".join(clauses) if clauses else None
+
+        hits = self._search_hybrid(query, top_k=k, odata_filter=odata_filter)
         if not hits:
             return (
                 "I could not find relevant documents in Azure AI Search for that question.",
@@ -469,7 +560,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Define CLI options for one-shot and interactive usage."""
 
     parser = argparse.ArgumentParser(
-        description="Olympics 2026 RAG assistant using Azure OpenAI + Azure AI Search."
+        description="Ask questions about the FIA Formula 1 Regulations (Azure OpenAI + Azure AI Search)."
     )
     parser.add_argument("--query", type=str, help="Single-shot question to answer.")
     parser.add_argument(
@@ -489,6 +580,26 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Hide retrieved source list in output.",
     )
+    parser.add_argument(
+        "--doc-type",
+        type=str,
+        default=None,
+        choices=[
+            "general",
+            "sporting",
+            "technical",
+            "financial_teams",
+            "financial_pu",
+            "operational",
+        ],
+        help="Restrict retrieval to one section of the regulations.",
+    )
+    parser.add_argument(
+        "--article",
+        type=str,
+        default=None,
+        help="Restrict retrieval to an article prefix, e.g. B1.8 (matches B1.8.x).",
+    )
     return parser
 
 
@@ -499,20 +610,27 @@ def print_sources(hits: list[RetrievedChunk]) -> None:
         return
     print("\nSources:")
     for idx, hit in enumerate(hits, start=1):
-        title = hit.title or "Untitled"
-        source = hit.source or "Unknown source"
-        if hit.score is None:
-            score_text = "n/a"
-        else:
-            score_text = f"{hit.score:.4f}"
-        print(f"[{idx}] {title} | {source} | score={score_text}")
+        score_text = "n/a" if hit.score is None else f"{hit.score:.4f}"
+        flags = []
+        if hit.changed_in_issue:
+            flags.append("changed this issue")
+        if hit.has_nonbinding:
+            flags.append("contains non-binding text")
+        suffix = f"  [{'; '.join(flags)}]" if flags else ""
+        print(f"[{idx}] {hit.citation} | score={score_text}{suffix}")
 
 
-def run_interactive(app: OlympicsRAG, top_k: Optional[int], max_context_chars: Optional[int]) -> int:
+def run_interactive(
+    app: F1RegsRAG,
+    top_k: Optional[int],
+    max_context_chars: Optional[int],
+    doc_type: Optional[str] = None,
+    article: Optional[str] = None,
+) -> int:
     """Start a simple terminal chat loop until user exits."""
 
-    print("Olympics 2026 RAG assistant is ready.")
-    print("Type your question, or type 'exit' to quit.")
+    print("FIA Formula 1 Regulations assistant is ready.")
+    print("Ask about the rules, or type 'exit' to quit.")
     while True:
         try:
             question = input("\nYou: ").strip()
@@ -530,6 +648,8 @@ def run_interactive(app: OlympicsRAG, top_k: Optional[int], max_context_chars: O
                 question=question,
                 top_k=top_k,
                 max_context_chars=max_context_chars,
+                doc_type=doc_type,
+                article=article,
             )
             print("\nAssistant:", answer)
             print_sources(hits)
@@ -546,7 +666,7 @@ def main() -> int:
 
     try:
         cfg = load_config()
-        app = OlympicsRAG(cfg)
+        app = F1RegsRAG(cfg)
     except Exception as exc:
         print(f"Startup error: {exc}")
         return 1
@@ -565,6 +685,8 @@ def main() -> int:
                 question=args.query,
                 top_k=args.top_k,
                 max_context_chars=args.max_context_chars,
+                doc_type=args.doc_type,
+                article=args.article,
             )
             print("\nAssistant:", answer)
             if not args.no_sources:
@@ -574,7 +696,9 @@ def main() -> int:
             return 1
         return 0
 
-    return run_interactive(app, args.top_k, args.max_context_chars)
+    return run_interactive(
+        app, args.top_k, args.max_context_chars, args.doc_type, args.article
+    )
 
 
 if __name__ == "__main__":

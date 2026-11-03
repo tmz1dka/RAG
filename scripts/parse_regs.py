@@ -292,13 +292,33 @@ def main() -> int:
         articles, stats = parse_articles(doc)
 
         doc_chunks: list[dict] = []
+        # A handful of articles repeat their own number on the same page with a
+        # different heading - B1.5.11 is both "Rain Hazard" and "Normal & Low
+        # Grip Condition(s)" on page 8. Count occurrences so each keeps its own
+        # id instead of overwriting its namesake.
+        occurrences: Counter[tuple[str, int]] = Counter()
+
         for art in articles:
+            occurrences[(art.article, art.page_start)] += 1
+            occurrence = occurrences[(art.article, art.page_start)]
+
             for chunk in chunk_article(
                 art, encoder, args.chunk_tokens, args.overlap, args.include_nonbinding
             ):
                 chunk.update(
                     {
-                        "id": f"{entry['doc_type']}-{chunk['article'].lower().replace('.', '-')}-{chunk['part']}",
+                        # Page is part of the key because Section B's appendices
+                        # restate article numbers with different text for
+                        # alternative session formats - B2.5.2 appears on p24,
+                        # p95 and p100. Keying on article alone silently
+                        # overwrites those variants.
+                        "id": (
+                            f"{entry['doc_type']}"
+                            f"-{chunk['article'].lower().replace('.', '-')}"
+                            f"-p{chunk['page_start']}"
+                            f"-{chunk['part']}"
+                            + (f"-o{occurrence}" if occurrence > 1 else "")
+                        ),
                         "document": entry["display_name"],
                         "section": entry["section"],
                         "doc_type": entry["doc_type"],
@@ -319,6 +339,20 @@ def main() -> int:
                 f"{changed:>8} {median:>8}"
             )
         all_chunks.extend(doc_chunks)
+
+    # A collision here means chunks would be silently overwritten at index
+    # time, so fail loudly rather than quietly losing regulation text.
+    seen = Counter(c["id"] for c in all_chunks)
+    collisions = {cid: n for cid, n in seen.items() if n > 1}
+    if collisions:
+        print(
+            f"\nERROR: {len(collisions)} duplicate chunk id(s), "
+            f"{sum(n - 1 for n in collisions.values())} chunks would be lost:",
+            file=sys.stderr,
+        )
+        for cid, n in list(collisions.items())[:5]:
+            print(f"  {cid} x{n}", file=sys.stderr)
+        return 1
 
     if not quiet:
         missing = [c["id"] for c in all_chunks if not c["article"]]
