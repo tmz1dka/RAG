@@ -9,13 +9,13 @@
 {"id": "q009", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
 {"id": "q010", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
 {"id": "q011", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
-{"id": "q100", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q100", "test": "groundedness", "judge_verdict": "partial", "judge_unsupported_claims": ["Some costs related to Competition or Testing of Current Cars such as hotel, travel, catering, and homologated fuel costs are excluded for F1 Teams but may be relevant for Power Unit Manufacturers depending on the context (Article D5.1.1) [1]."], "your_verdict": "", "agree": ""}
 {"id": "q101", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
 {"id": "q102", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
 {"id": "q103", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
 {"id": "q104", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
 {"id": "q105", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
-{"id": "q106", "test": "groundedness", "judge_verdict": "partial", "judge_unsupported_claims": ["the six times multiplier is the correct and binding penalty"], "your_verdict": "", "agree": ""}
+{"id": "q106", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
 {"id": "q107", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
 {"id": "q108", "test": "groundedness", "judge_verdict": "partial", "judge_unsupported_claims": ["An F1 team is considered to have breached the cost cap due to overspending when its Relevant Costs exceed the Cost Cap by any amount."], "your_verdict": "", "agree": ""}
 {"id": "q109", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}

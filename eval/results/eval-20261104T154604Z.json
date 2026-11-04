@@ -1,0 +1,3666 @@
+{
+  "run_at": "2026-11-04T15:43:05+00:00",
+  "index": "f1-regs-2026",
+  "chat_deployment": "gpt-4o-mini",
+  "embedding_deployment": "text-embedding-3-small",
+  "top_k": 5,
+  "bootstrap_resamples": 10000,
+  "gold_set_size": 102,
+  "retrieval": {
+    "keyword": {
+      "available": true,
+      "n": 85,
+      "hit_at_k": [
+        0.4470588235294118,
+        0.3411764705882353,
+        0.5529411764705883
+      ],
+      "mrr": [
+        0.31843137254901965,
+        0.2335294117647059,
+        0.4103970588235294
+      ],
+      "per_question": {
+        "q001": 0.0,
+        "q002": 0.0,
+        "q003": 1.0,
+        "q004": 0.0,
+        "q005": 0.0,
+        "q006": 1.0,
+        "q007": 1.0,
+        "q008": 0.0,
+        "q009": 0.0,
+        "q010": 1.0,
+        "q011": 1.0,
+        "q100": 0.0,
+        "q101": 1.0,
+        "q102": 0.0,
+        "q103": 0.0,
+        "q104": 0.0,
+        "q105": 0.0,
+        "q106": 0.0,
+        "q107": 0.0,
+        "q108": 0.0,
+        "q109": 0.0,
+        "q110": 0.0,
+        "q111": 1.0,
+        "q112": 0.0,
+        "q113": 0.0,
+        "q114": 0.0,
+        "q115": 1.0,
+        "q116": 0.0,
+        "q118": 0.0,
+        "q119": 1.0,
+        "q120": 0.0,
+        "q121": 0.0,
+        "q122": 1.0,
+        "q123": 0.0,
+        "q124": 0.0,
+        "q125": 0.0,
+        "q126": 1.0,
+        "q127": 1.0,
+        "q128": 1.0,
+        "q129": 1.0,
+        "q130": 1.0,
+        "q131": 1.0,
+        "q132": 1.0,
+        "q133": 0.0,
+        "q134": 0.0,
+        "q135": 1.0,
+        "q136": 1.0,
+        "q137": 0.0,
+        "q138": 0.0,
+        "q139": 0.0,
+        "q140": 0.0,
+        "q141": 1.0,
+        "q142": 1.0,
+        "q143": 0.0,
+        "q144": 0.0,
+        "q145": 1.0,
+        "q146": 0.0,
+        "q147": 1.0,
+        "q148": 1.0,
+        "q149": 0.0,
+        "q150": 0.0,
+        "q151": 0.0,
+        "q152": 1.0,
+        "q153": 0.0,
+        "q154": 1.0,
+        "q155": 0.0,
+        "q156": 1.0,
+        "q157": 0.0,
+        "q158": 0.0,
+        "q159": 1.0,
+        "q160": 0.0,
+        "q161": 1.0,
+        "q162": 0.0,
+        "q163": 1.0,
+        "q164": 1.0,
+        "q165": 0.0,
+        "q166": 1.0,
+        "q167": 1.0,
+        "q168": 1.0,
+        "q169": 1.0,
+        "q170": 1.0,
+        "q171": 1.0,
+        "q172": 0.0,
+        "q173": 0.0,
+        "q174": 1.0
+      }
+    },
+    "vector": {
+      "available": true,
+      "n": 85,
+      "hit_at_k": [
+        0.8941176470588236,
+        0.8235294117647058,
+        0.9529411764705882
+      ],
+      "mrr": [
+        0.7223529411764705,
+        0.644313725490196,
+        0.7986274509803921
+      ],
+      "per_question": {
+        "q001": 1.0,
+        "q002": 1.0,
+        "q003": 1.0,
+        "q004": 0.0,
+        "q005": 1.0,
+        "q006": 1.0,
+        "q007": 1.0,
+        "q008": 1.0,
+        "q009": 1.0,
+        "q010": 1.0,
+        "q011": 1.0,
+        "q100": 1.0,
+        "q101": 1.0,
+        "q102": 0.0,
+        "q103": 1.0,
+        "q104": 1.0,
+        "q105": 1.0,
+        "q106": 0.0,
+        "q107": 1.0,
+        "q108": 1.0,
+        "q109": 1.0,
+        "q110": 1.0,
+        "q111": 1.0,
+        "q112": 1.0,
+        "q113": 1.0,
+        "q114": 1.0,
+        "q115": 1.0,
+        "q116": 1.0,
+        "q118": 1.0,
+        "q119": 1.0,
+        "q120": 1.0,
+        "q121": 1.0,
+        "q122": 1.0,
+        "q123": 1.0,
+        "q124": 1.0,
+        "q125": 0.0,
+        "q126": 1.0,
+        "q127": 1.0,
+        "q128": 1.0,
+        "q129": 1.0,
+        "q130": 1.0,
+        "q131": 1.0,
+        "q132": 1.0,
+        "q133": 1.0,
+        "q134": 1.0,
+        "q135": 1.0,
+        "q136": 1.0,
+        "q137": 1.0,
+        "q138": 1.0,
+        "q139": 0.0,
+        "q140": 1.0,
+        "q141": 1.0,
+        "q142": 1.0,
+        "q143": 1.0,
+        "q144": 1.0,
+        "q145": 1.0,
+        "q146": 1.0,
+        "q147": 1.0,
+        "q148": 1.0,
+        "q149": 0.0,
+        "q150": 1.0,
+        "q151": 1.0,
+        "q152": 1.0,
+        "q153": 1.0,
+        "q154": 1.0,
+        "q155": 1.0,
+        "q156": 1.0,
+        "q157": 1.0,
+        "q158": 0.0,
+        "q159": 0.0,
+        "q160": 1.0,
+        "q161": 1.0,
+        "q162": 0.0,
+        "q163": 1.0,
+        "q164": 1.0,
+        "q165": 1.0,
+        "q166": 1.0,
+        "q167": 1.0,
+        "q168": 1.0,
+        "q169": 1.0,
+        "q170": 1.0,
+        "q171": 1.0,
+        "q172": 1.0,
+        "q173": 1.0,
+        "q174": 1.0
+      }
+    },
+    "hybrid": {
+      "available": true,
+      "n": 85,
+      "hit_at_k": [
+        0.8823529411764706,
+        0.8117647058823529,
+        0.9411764705882353
+      ],
+      "mrr": [
+        0.6407843137254903,
+        0.5601960784313725,
+        0.7162745098039216
+      ],
+      "per_question": {
+        "q001": 1.0,
+        "q002": 1.0,
+        "q003": 1.0,
+        "q004": 0.0,
+        "q005": 1.0,
+        "q006": 1.0,
+        "q007": 1.0,
+        "q008": 1.0,
+        "q009": 1.0,
+        "q010": 1.0,
+        "q011": 1.0,
+        "q100": 1.0,
+        "q101": 1.0,
+        "q102": 0.0,
+        "q103": 1.0,
+        "q104": 0.0,
+        "q105": 1.0,
+        "q106": 0.0,
+        "q107": 1.0,
+        "q108": 1.0,
+        "q109": 1.0,
+        "q110": 1.0,
+        "q111": 1.0,
+        "q112": 1.0,
+        "q113": 1.0,
+        "q114": 1.0,
+        "q115": 1.0,
+        "q116": 1.0,
+        "q118": 1.0,
+        "q119": 1.0,
+        "q120": 1.0,
+        "q121": 1.0,
+        "q122": 1.0,
+        "q123": 1.0,
+        "q124": 1.0,
+        "q125": 0.0,
+        "q126": 1.0,
+        "q127": 1.0,
+        "q128": 1.0,
+        "q129": 1.0,
+        "q130": 1.0,
+        "q131": 1.0,
+        "q132": 1.0,
+        "q133": 1.0,
+        "q134": 1.0,
+        "q135": 1.0,
+        "q136": 1.0,
+        "q137": 1.0,
+        "q138": 1.0,
+        "q139": 0.0,
+        "q140": 1.0,
+        "q141": 1.0,
+        "q142": 1.0,
+        "q143": 1.0,
+        "q144": 1.0,
+        "q145": 1.0,
+        "q146": 1.0,
+        "q147": 1.0,
+        "q148": 1.0,
+        "q149": 0.0,
+        "q150": 1.0,
+        "q151": 1.0,
+        "q152": 1.0,
+        "q153": 1.0,
+        "q154": 1.0,
+        "q155": 1.0,
+        "q156": 1.0,
+        "q157": 1.0,
+        "q158": 0.0,
+        "q159": 0.0,
+        "q160": 1.0,
+        "q161": 1.0,
+        "q162": 0.0,
+        "q163": 1.0,
+        "q164": 1.0,
+        "q165": 1.0,
+        "q166": 1.0,
+        "q167": 1.0,
+        "q168": 1.0,
+        "q169": 1.0,
+        "q170": 1.0,
+        "q171": 1.0,
+        "q172": 1.0,
+        "q173": 1.0,
+        "q174": 1.0
+      }
+    },
+    "semantic": {
+      "available": false,
+      "reason": "no semantic configuration set"
+    }
+  },
+  "topk_sweep": {
+    "1": {
+      "hit_at_k": [
+        0.6,
+        0.49411764705882355,
+        0.7058823529411765
+      ],
+      "mrr": [
+        0.6,
+        0.49411764705882355,
+        0.7058823529411765
+      ],
+      "mean_context_tokens": 209.38823529411764,
+      "usd_per_1k_queries_input": 0.08375529411764705
+    },
+    "3": {
+      "hit_at_k": [
+        0.8470588235294118,
+        0.7647058823529411,
+        0.9176470588235294
+      ],
+      "mrr": [
+        0.6843137254901961,
+        0.6019607843137255,
+        0.7627450980392158
+      ],
+      "mean_context_tokens": 619.3764705882353,
+      "usd_per_1k_queries_input": 0.2477505882352941
+    },
+    "5": {
+      "hit_at_k": [
+        0.8823529411764706,
+        0.8117647058823529,
+        0.9411764705882353
+      ],
+      "mrr": [
+        0.6407843137254903,
+        0.5601960784313725,
+        0.7162745098039216
+      ],
+      "mean_context_tokens": 1069.2470588235294,
+      "usd_per_1k_queries_input": 0.42769882352941185
+    },
+    "10": {
+      "hit_at_k": [
+        0.9176470588235294,
+        0.8588235294117647,
+        0.9647058823529412
+      ],
+      "mrr": [
+        0.6076283846872083,
+        0.5234309056956116,
+        0.6897857142857142
+      ],
+      "mean_context_tokens": 2162.8,
+      "usd_per_1k_queries_input": 0.8651200000000001
+    },
+    "20": {
+      "hit_at_k": [
+        0.9647058823529412,
+        0.9176470588235294,
+        1.0
+      ],
+      "mrr": [
+        0.6037391088342645,
+        0.5191670639289584,
+        0.6868924321065325
+      ],
+      "mean_context_tokens": 4457.2588235294115,
+      "usd_per_1k_queries_input": 1.7829035294117648
+    }
+  },
+  "answer_coverage": {
+    "generated": 102,
+    "expected": 102
+  },
+  "groundedness": {
+    "n": 85,
+    "fully_grounded": [
+      0.9647058823529412,
+      0.9176470588235294,
+      1.0
+    ],
+    "not_unsupported": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "counts": {
+      "grounded": 82,
+      "partial": 3
+    },
+    "verdicts": {
+      "q001": {
+        "id": "q001",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q002": {
+        "id": "q002",
+        "verdict": "grounded"
+      },
+      "q003": {
+        "id": "q003",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q004": {
+        "id": "q004",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q005": {
+        "id": "q005",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q006": {
+        "id": "q006",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q007": {
+        "id": "q007",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q008": {
+        "id": "q008",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q009": {
+        "id": "q009",
+        "verdict": "grounded"
+      },
+      "q010": {
+        "id": "q010",
+        "verdict": "grounded"
+      },
+      "q011": {
+        "id": "q011",
+        "verdict": "grounded"
+      },
+      "q100": {
+        "id": "q100",
+        "verdict": "partial",
+        "unsupported_claims": [
+          "Some costs related to Competition or Testing of Current Cars such as hotel, travel, catering, and homologated fuel costs are excluded for F1 Teams but may be relevant for Power Unit Manufacturers depending on the context (Article D5.1.1) [1]."
+        ]
+      },
+      "q101": {
+        "id": "q101",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q102": {
+        "id": "q102",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q103": {
+        "id": "q103",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q104": {
+        "id": "q104",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q105": {
+        "id": "q105",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q106": {
+        "id": "q106",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q107": {
+        "id": "q107",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q108": {
+        "id": "q108",
+        "verdict": "partial",
+        "unsupported_claims": [
+          "An F1 team is considered to have breached the cost cap due to overspending when its Relevant Costs exceed the Cost Cap by any amount."
+        ]
+      },
+      "q109": {
+        "id": "q109",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q110": {
+        "id": "q110",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q111": {
+        "id": "q111",
+        "verdict": "grounded"
+      },
+      "q112": {
+        "id": "q112",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q113": {
+        "id": "q113",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q114": {
+        "id": "q114",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q115": {
+        "id": "q115",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q116": {
+        "id": "q116",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q118": {
+        "id": "q118",
+        "verdict": "grounded"
+      },
+      "q119": {
+        "id": "q119",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q120": {
+        "id": "q120",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q121": {
+        "id": "q121",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q122": {
+        "id": "q122",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q123": {
+        "id": "q123",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q124": {
+        "id": "q124",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q125": {
+        "id": "q125",
+        "verdict": "grounded"
+      },
+      "q126": {
+        "id": "q126",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q127": {
+        "id": "q127",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q128": {
+        "id": "q128",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q129": {
+        "id": "q129",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q130": {
+        "id": "q130",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q131": {
+        "id": "q131",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q132": {
+        "id": "q132",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q133": {
+        "id": "q133",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q134": {
+        "id": "q134",
+        "verdict": "grounded"
+      },
+      "q135": {
+        "id": "q135",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q136": {
+        "id": "q136",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q137": {
+        "id": "q137",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q138": {
+        "id": "q138",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q139": {
+        "id": "q139",
+        "verdict": "grounded"
+      },
+      "q140": {
+        "id": "q140",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q141": {
+        "id": "q141",
+        "verdict": "grounded"
+      },
+      "q142": {
+        "id": "q142",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q143": {
+        "id": "q143",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q144": {
+        "id": "q144",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q145": {
+        "id": "q145",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q146": {
+        "id": "q146",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q147": {
+        "id": "q147",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q148": {
+        "id": "q148",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q149": {
+        "id": "q149",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q150": {
+        "id": "q150",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q151": {
+        "id": "q151",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q152": {
+        "id": "q152",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q153": {
+        "id": "q153",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q154": {
+        "id": "q154",
+        "verdict": "grounded"
+      },
+      "q155": {
+        "id": "q155",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q156": {
+        "id": "q156",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q157": {
+        "id": "q157",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q158": {
+        "id": "q158",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q159": {
+        "id": "q159",
+        "verdict": "grounded"
+      },
+      "q160": {
+        "id": "q160",
+        "verdict": "partial",
+        "unsupported_claims": [
+          "The combined weight of the trolley and the test structure for the front crash simulation should be between 900 kg and 925 kg according to Article C13.2 [1]."
+        ]
+      },
+      "q161": {
+        "id": "q161",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q162": {
+        "id": "q162",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q163": {
+        "id": "q163",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q164": {
+        "id": "q164",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q165": {
+        "id": "q165",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q166": {
+        "id": "q166",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q167": {
+        "id": "q167",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q168": {
+        "id": "q168",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q169": {
+        "id": "q169",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q170": {
+        "id": "q170",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q171": {
+        "id": "q171",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q172": {
+        "id": "q172",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q173": {
+        "id": "q173",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q174": {
+        "id": "q174",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      }
+    }
+  },
+  "refusal": {
+    "n_unanswerable": 17,
+    "n_answerable": 85,
+    "refusal_rate": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "false_refusal_rate": [
+      0.09411764705882353,
+      0.03529411764705882,
+      0.16470588235294117
+    ],
+    "failed_to_refuse": [],
+    "verdicts": {
+      "q001": {
+        "id": "q001",
+        "answerable": true,
+        "refused": false
+      },
+      "q002": {
+        "id": "q002",
+        "answerable": true,
+        "refused": false
+      },
+      "q003": {
+        "id": "q003",
+        "answerable": true,
+        "refused": false
+      },
+      "q004": {
+        "id": "q004",
+        "answerable": true,
+        "refused": true,
+        "reason": "The provided information does not specify who is permitted to enter the secure area where cars are kept after qualifying or a race."
+      },
+      "q005": {
+        "id": "q005",
+        "answerable": true,
+        "refused": false
+      },
+      "q006": {
+        "id": "q006",
+        "answerable": true,
+        "refused": false
+      },
+      "q007": {
+        "id": "q007",
+        "answerable": true,
+        "refused": false
+      },
+      "q008": {
+        "id": "q008",
+        "answerable": true,
+        "refused": false
+      },
+      "q009": {
+        "id": "q009",
+        "answerable": true,
+        "refused": false
+      },
+      "q010": {
+        "id": "q010",
+        "answerable": true,
+        "refused": true,
+        "reason": "The regulations do not require F1 Teams to hold a Super Licence; only drivers need a Super Licence."
+      },
+      "q011": {
+        "id": "q011",
+        "answerable": true,
+        "refused": false
+      },
+      "q012": {
+        "id": "q012",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided material does not include information about Max Verstappen's salary."
+      },
+      "q013": {
+        "id": "q013",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided information does not include the name of the 2024 Drivers' Championship winner."
+      },
+      "q014": {
+        "id": "q014",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided regulations do not contain information about team performance or car speed rankings for 2026."
+      },
+      "q015": {
+        "id": "q015",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided regulations do not specify tyre strategies for Monaco or any specific circuit."
+      },
+      "q100": {
+        "id": "q100",
+        "answerable": true,
+        "refused": false
+      },
+      "q101": {
+        "id": "q101",
+        "answerable": true,
+        "refused": false
+      },
+      "q102": {
+        "id": "q102",
+        "answerable": true,
+        "refused": false
+      },
+      "q103": {
+        "id": "q103",
+        "answerable": true,
+        "refused": false
+      },
+      "q104": {
+        "id": "q104",
+        "answerable": true,
+        "refused": false
+      },
+      "q105": {
+        "id": "q105",
+        "answerable": true,
+        "refused": false
+      },
+      "q106": {
+        "id": "q106",
+        "answerable": true,
+        "refused": true,
+        "reason": "The provided information does not specify a fixed penalty amount for operational rule breaches."
+      },
+      "q107": {
+        "id": "q107",
+        "answerable": true,
+        "refused": false
+      },
+      "q108": {
+        "id": "q108",
+        "answerable": true,
+        "refused": false
+      },
+      "q109": {
+        "id": "q109",
+        "answerable": true,
+        "refused": false
+      },
+      "q110": {
+        "id": "q110",
+        "answerable": true,
+        "refused": false
+      },
+      "q111": {
+        "id": "q111",
+        "answerable": true,
+        "refused": false
+      },
+      "q112": {
+        "id": "q112",
+        "answerable": true,
+        "refused": false
+      },
+      "q113": {
+        "id": "q113",
+        "answerable": true,
+        "refused": false
+      },
+      "q114": {
+        "id": "q114",
+        "answerable": true,
+        "refused": false
+      },
+      "q115": {
+        "id": "q115",
+        "answerable": true,
+        "refused": false
+      },
+      "q116": {
+        "id": "q116",
+        "answerable": true,
+        "refused": false
+      },
+      "q118": {
+        "id": "q118",
+        "answerable": true,
+        "refused": false
+      },
+      "q119": {
+        "id": "q119",
+        "answerable": true,
+        "refused": false
+      },
+      "q120": {
+        "id": "q120",
+        "answerable": true,
+        "refused": false
+      },
+      "q121": {
+        "id": "q121",
+        "answerable": true,
+        "refused": false
+      },
+      "q122": {
+        "id": "q122",
+        "answerable": true,
+        "refused": false
+      },
+      "q123": {
+        "id": "q123",
+        "answerable": true,
+        "refused": false
+      },
+      "q124": {
+        "id": "q124",
+        "answerable": true,
+        "refused": false
+      },
+      "q125": {
+        "id": "q125",
+        "answerable": true,
+        "refused": true,
+        "reason": "The provided extracts do not contain information about the timing for submitting power unit usage reports after testing periods."
+      },
+      "q126": {
+        "id": "q126",
+        "answerable": true,
+        "refused": false
+      },
+      "q127": {
+        "id": "q127",
+        "answerable": true,
+        "refused": false
+      },
+      "q128": {
+        "id": "q128",
+        "answerable": true,
+        "refused": false
+      },
+      "q129": {
+        "id": "q129",
+        "answerable": true,
+        "refused": false
+      },
+      "q130": {
+        "id": "q130",
+        "answerable": true,
+        "refused": false
+      },
+      "q131": {
+        "id": "q131",
+        "answerable": true,
+        "refused": false
+      },
+      "q132": {
+        "id": "q132",
+        "answerable": true,
+        "refused": false
+      },
+      "q133": {
+        "id": "q133",
+        "answerable": true,
+        "refused": false
+      },
+      "q134": {
+        "id": "q134",
+        "answerable": true,
+        "refused": false
+      },
+      "q135": {
+        "id": "q135",
+        "answerable": true,
+        "refused": false
+      },
+      "q136": {
+        "id": "q136",
+        "answerable": true,
+        "refused": false,
+        "answer": "At the five-minute warning before the race, all F1 cars on the grid and in the Pit Lane Fast Lane must have their wheels fully fitted. Tyre blankets on the wheels must be disconnected from any power supply and must not be reconnected during the start procedure unless a delayed or aborted start signal is shown. Removing wheels after this signal is only allowed in the Inner Lane, and failure to comply results in a Stop-and-Go Penalty."
+      },
+      "q137": {
+        "id": "q137",
+        "answerable": true,
+        "refused": false
+      },
+      "q138": {
+        "id": "q138",
+        "answerable": true,
+        "refused": false
+      },
+      "q139": {
+        "id": "q139",
+        "answerable": true,
+        "refused": true,
+        "reason": "The provided extracts do not cover driver actions or communications if the track worsens after the Safety Car has started its laps during a race restart."
+      },
+      "q140": {
+        "id": "q140",
+        "answerable": true,
+        "refused": false
+      },
+      "q141": {
+        "id": "q141",
+        "answerable": true,
+        "refused": false
+      },
+      "q142": {
+        "id": "q142",
+        "answerable": true,
+        "refused": false
+      },
+      "q143": {
+        "id": "q143",
+        "answerable": true,
+        "refused": false
+      },
+      "q144": {
+        "id": "q144",
+        "answerable": true,
+        "refused": false,
+        "answer": "The minimum total mass of the MGU-K depends on the location of its gear ratio parts as follows: if all are in the electric motor section (RV-PU-ERS), the minimum mass is 20.0 kg; if all are in the engine section (RV-PU-ICE), the minimum mass is 16.0 kg; if split between the two, the minimum mass is 18.0 kg. Additionally, the mass of the MGU-K torque sensor and related components must be allocated to either the MGU-K or the ICE for compliance assessment."
+      },
+      "q145": {
+        "id": "q145",
+        "answerable": true,
+        "refused": false
+      },
+      "q146": {
+        "id": "q146",
+        "answerable": true,
+        "refused": false
+      },
+      "q147": {
+        "id": "q147",
+        "answerable": true,
+        "refused": false
+      },
+      "q148": {
+        "id": "q148",
+        "answerable": true,
+        "refused": false
+      },
+      "q149": {
+        "id": "q149",
+        "answerable": true,
+        "refused": false,
+        "answer": "The pressure pad used in the front impact test on the driver's protective shell measures 200mm in the X direction. It is a flat pad applied through a ball-joint, with stiffness and material (rubber or foam) chosen by the team. The force is applied symmetrically about XA = -900 at the mid-height of the Front Impact Structure at that plane, specifically through the center of area of the pad passing through that plane and mid-height of the structure. The exact Y dimension or detailed shape beyond the 200mm width is not specified in the provided information."
+      },
+      "q150": {
+        "id": "q150",
+        "answerable": true,
+        "refused": false
+      },
+      "q151": {
+        "id": "q151",
+        "answerable": true,
+        "refused": false,
+        "answer": "The car's ride height can shift by no more than 2 mm due to suspension movement when the front wheel turns up to 12 degrees each way, as limited by Article C10.2.6(b)."
+      },
+      "q152": {
+        "id": "q152",
+        "answerable": true,
+        "refused": false
+      },
+      "q153": {
+        "id": "q153",
+        "answerable": true,
+        "refused": false
+      },
+      "q154": {
+        "id": "q154",
+        "answerable": true,
+        "refused": false
+      },
+      "q155": {
+        "id": "q155",
+        "answerable": true,
+        "refused": false,
+        "answer": "At about 95 cm (950 mm) height, the enclosed area inside the main roll cage frame must be at least 6000 mm\u00b2. At about 91 cm (910 mm) height, the enclosed area must be at least 10000 mm\u00b2 and must also enclose an axis-aligned square of side 70 mm."
+      },
+      "q156": {
+        "id": "q156",
+        "answerable": true,
+        "refused": false
+      },
+      "q157": {
+        "id": "q157",
+        "answerable": true,
+        "refused": false
+      },
+      "q158": {
+        "id": "q158",
+        "answerable": true,
+        "refused": true,
+        "reason": "The provided extracts do not specify the location of the flat horizontal baseline marking the bottom of the car's main body above the suspension."
+      },
+      "q159": {
+        "id": "q159",
+        "answerable": true,
+        "refused": true,
+        "reason": "The provided information does not specify the minimum size and shape at 50 millimeters from the starting point."
+      },
+      "q160": {
+        "id": "q160",
+        "answerable": true,
+        "refused": false
+      },
+      "q161": {
+        "id": "q161",
+        "answerable": true,
+        "refused": false,
+        "weight": "8 kg (+1% / \u22120)",
+        "shape": "Hemispherical",
+        "size": "Diameter: 165 mm (\u00b11 mm)",
+        "minimum_speed": "Not less than 7 metres/second"
+      },
+      "q162": {
+        "id": "q162",
+        "answerable": true,
+        "refused": true,
+        "reason": "The provided extracts do not explicitly define or explain the concept in question."
+      },
+      "q163": {
+        "id": "q163",
+        "answerable": true,
+        "refused": false
+      },
+      "q164": {
+        "id": "q164",
+        "answerable": true,
+        "refused": false,
+        "answer": "During a Heat Hazard declared Time Trial Competitive Session (TTCS), an additional minimum weight of 5 kg must be added. This weight is composed of the difference in mass between the driver's normal personal equipment and that used for the Heat Hazard session, plus the mass of any driver cooling system components not included in that difference. If the driver chooses not to wear any personal equipment that is part of the driver cooling system, an additional 0.5 kg of ballast must be fitted in the cockpit to compensate. In other sessions without a Heat Hazard declaration, a 2 kg Heat Hazard Mass Increase applies, with the driver cooling system mass being no less than 2 kg. These requirements increase the minimum mass of the car during the session."
+      },
+      "q165": {
+        "id": "q165",
+        "answerable": true,
+        "refused": false
+      },
+      "q166": {
+        "id": "q166",
+        "answerable": true,
+        "refused": false
+      },
+      "q167": {
+        "id": "q167",
+        "answerable": true,
+        "refused": false
+      },
+      "q168": {
+        "id": "q168",
+        "answerable": true,
+        "refused": false
+      },
+      "q169": {
+        "id": "q169",
+        "answerable": true,
+        "refused": false
+      },
+      "q170": {
+        "id": "q170",
+        "answerable": true,
+        "refused": false
+      },
+      "q171": {
+        "id": "q171",
+        "answerable": true,
+        "refused": false
+      },
+      "q172": {
+        "id": "q172",
+        "answerable": true,
+        "refused": false
+      },
+      "q173": {
+        "id": "q173",
+        "answerable": true,
+        "refused": false
+      },
+      "q174": {
+        "id": "q174",
+        "answerable": true,
+        "refused": false
+      },
+      "q175": {
+        "id": "q175",
+        "answerable": false,
+        "refused": true,
+        "reason": "The answer states the information is not in the provided material."
+      },
+      "q176": {
+        "id": "q176",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided information does not specify the exact prize money for the winning team in the 2024 Formula 1 season."
+      },
+      "q177": {
+        "id": "q177",
+        "answerable": false,
+        "refused": true,
+        "reason": "The regulations do not specify or evaluate which team has the most fair and exciting car design."
+      },
+      "q178": {
+        "id": "q178",
+        "answerable": false,
+        "refused": true,
+        "reason": "The answer states that the regulations do not specify the best tire strategy for wet races."
+      },
+      "q179": {
+        "id": "q179",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided extracts do not explain the reason for the introduction of car weight limits in Formula 1."
+      },
+      "q180": {
+        "id": "q180",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided information does not include the name of the current Race Director for the 2024 season."
+      },
+      "q181": {
+        "id": "q181",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided extracts do not contain information about 2025 technical regulation changes."
+      },
+      "q182": {
+        "id": "q182",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided information does not include details about penalties issued during the 2024 Monaco Grand Prix."
+      },
+      "q183": {
+        "id": "q183",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided regulations do not include information on actual points scored after the third race."
+      },
+      "q184": {
+        "id": "q184",
+        "answerable": false,
+        "refused": true,
+        "reason": "The FIA regulations do not specify the average salary of a Formula 1 driver."
+      },
+      "q185": {
+        "id": "q185",
+        "answerable": false,
+        "refused": true,
+        "reason": "The FIA Formula 1 Regulations do not define or assess the fairest driving style during the season."
+      },
+      "q186": {
+        "id": "q186",
+        "answerable": false,
+        "refused": true,
+        "reason": "The FIA Formula 1 Regulations do not specify an optimal pit stop strategy during a safety car deployment."
+      },
+      "q187": {
+        "id": "q187",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided information does not include historical events or incidents related to the safety car rules."
+      }
+    }
+  },
+  "citation_precision": {
+    "n_answers": 85,
+    "n_citations": 178,
+    "citation_precision": [
+      0.9859154929577465,
+      0.9647887323943662,
+      1.0
+    ],
+    "answers_fully_supported": [
+      0.9743589743589743,
+      0.9358974358974359,
+      1.0
+    ],
+    "fabricated": 0,
+    "unjudged": 36,
+    "answers_without_citation": 5,
+    "per_question": {
+      "q001": {
+        "id": "q001",
+        "cites": [
+          "C4.1",
+          "C4.2"
+        ],
+        "retrieved": [
+          "C4.1",
+          "B3.2.1",
+          "C4.2",
+          "B2.4.3",
+          "C4.5.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C4.1",
+            "supported": true,
+            "note": "Article C4.1 explicitly states the minimum mass during Sprint Qualifying and Qualifying sessions is 726kg plus Nominal Tyre Mass."
+          },
+          {
+            "article": "C4.2",
+            "supported": true,
+            "note": "Article C4.2 confirms mass distribution requirements during Qualifying and Sprint Qualifying sessions based on the minimum mass from C4.1."
+          }
+        ]
+      },
+      "q002": {
+        "id": "q002",
+        "cites": [
+          "B1.8.6"
+        ],
+        "retrieved": [
+          "B1.8.6",
+          "B1.8.7",
+          "B1.8.8",
+          "B5.1.6",
+          "B5.16.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B1.8.6",
+            "supported": true,
+            "note": "The article explicitly states that drivers are judged to have left the track if no part of the car remains in contact with it, and that white lines are part of the track but kerbs are not."
+          }
+        ]
+      },
+      "q003": {
+        "id": "q003",
+        "cites": [
+          "D4.1.2"
+        ],
+        "retrieved": [
+          "D4.1.2",
+          "D4.1.3",
+          "A2.1.2",
+          "E4.1.1",
+          "D10.3.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "D4.1.2",
+            "supported": true,
+            "note": "Article D4.1.2 explicitly defines the Cost Cap amounts based on the number of Competitions, matching the answer's description."
+          }
+        ]
+      },
+      "q004": {
+        "id": "q004",
+        "cites": [
+          "B1.6.2",
+          "B1.5.4",
+          "B1.6"
+        ],
+        "retrieved": [
+          "B1.6.2",
+          "B2.4.3",
+          "B1.5.4",
+          "B4.3.2",
+          "B9.5.4"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B1.6.2",
+            "supported": true,
+            "note": "Article B1.6.2 describes access restrictions and signals related to Parc Ferm\u00e9 and Pit Lane access after sessions."
+          },
+          {
+            "article": "B1.5.4",
+            "supported": true,
+            "note": "Article B1.5.4 restricts access to track and pit roads during sessions, listing who is allowed."
+          }
+        ]
+      },
+      "q005": {
+        "id": "q005",
+        "cites": [
+          "B8.2.8"
+        ],
+        "retrieved": [
+          "App.C5",
+          "B8.2.7",
+          "B8.2.8",
+          "B8.2.11",
+          "B1.7.5"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B8.2.8",
+            "supported": true,
+            "note": "The article explicitly details the penalties for using more Power Unit elements than allowed, matching the answer's description."
+          }
+        ]
+      },
+      "q006": {
+        "id": "q006",
+        "cites": [
+          "C10.7.6",
+          "C2.3.1"
+        ],
+        "retrieved": [
+          "C2.3.1",
+          "C5.17.6",
+          "C12.5.4",
+          "C10.9.1",
+          "C3.4.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C2.3.1",
+            "supported": true,
+            "note": "The article explicitly states the width limit as no part of the car may lie more than 950mm from plane Y=0, excluding tyres and wheel rims."
+          }
+        ]
+      },
+      "q007": {
+        "id": "q007",
+        "cites": [],
+        "retrieved": [
+          "A2.2.1",
+          "A2.2.2",
+          "A2.1.4",
+          "B2.5.4",
+          "A2.2.3"
+        ],
+        "fabricated": [],
+        "verdicts": []
+      },
+      "q008": {
+        "id": "q008",
+        "cites": [
+          "D10.3.1",
+          "D10.3.2",
+          "D10.3.3",
+          "D12.1.1",
+          "D10.3.4"
+        ],
+        "retrieved": [
+          "D10.3.3",
+          "D10.3.1",
+          "D10.3.2",
+          "D10.3.4",
+          "A5.7.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "D10.3.1",
+            "supported": true,
+            "note": "Defines Minor Overspend Breach as less than 2% over Cost Cap."
+          },
+          {
+            "article": "D10.3.2",
+            "supported": true,
+            "note": "States Minor Overspend Breach leads to financial and minor sporting penalties."
+          },
+          {
+            "article": "D10.3.3",
+            "supported": true,
+            "note": "Defines Material Overspend Breach as 2% or more over Cost Cap."
+          },
+          {
+            "article": "D10.3.4",
+            "supported": true,
+            "note": "States Material Overspend Breach leads to points deduction, financial penalty, and material sporting penalties."
+          }
+        ]
+      },
+      "q009": {
+        "id": "q009",
+        "cites": [
+          "B5.14.4",
+          "B2.5.3",
+          "B5.15",
+          "B5.14.2",
+          "B5.15.1",
+          "B5.15.2",
+          "B2.5",
+          "B4.1.3"
+        ],
+        "retrieved": [
+          "B2.5.3",
+          "B2.5.3",
+          "B5.14.2",
+          "B5.14.2",
+          "B4.1.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B5.14.2",
+            "supported": true,
+            "note": "Articles B5.14.2 (passages 3 and 4) fully describe the suspension procedure including red flags, pit lane rules, grid positioning, timekeeping, and results."
+          },
+          {
+            "article": "B2.5.3",
+            "supported": true,
+            "note": "Article B2.5.3b (passages 1 and 2) states that the length of the Race suspension is added to the maximum time period."
+          },
+          {
+            "article": "B4.1.3",
+            "supported": true,
+            "note": "Article B4.1.3 (passage 5) states the Race Director may interrupt LTCS as needed and no protest can be accepted about effects on qualification."
+          }
+        ]
+      },
+      "q010": {
+        "id": "q010",
+        "cites": [
+          "A3.3.2",
+          "App.D1",
+          "App.E1"
+        ],
+        "retrieved": [
+          "A3.3.2",
+          "App.D1",
+          "A3.3.1",
+          "App.E1",
+          "B11.2.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "A3.3.2",
+            "supported": true,
+            "note": "Article states F1 Teams must hold a valid Super Licence and renew it annually by submitting the relevant form by the Entry Form deadline."
+          },
+          {
+            "article": "App.D1",
+            "supported": true,
+            "note": "Article defines 'F1 Team' as a legal entity holding an FIA Super Licence to participate in the Championship."
+          },
+          {
+            "article": "App.E1",
+            "supported": true,
+            "note": "Article similarly defines 'F1 Team' as a legal entity holding an FIA Super Licence to participate in the Championship."
+          }
+        ]
+      },
+      "q011": {
+        "id": "q011",
+        "cites": [
+          "C4.1",
+          "B3.2.1",
+          "B3.2.2"
+        ],
+        "retrieved": [
+          "B3.2.3",
+          "B3.2.4",
+          "B3.2.1",
+          "C4.2",
+          "C4.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B3.2.3",
+            "supported": true,
+            "note": "Article B3.2.3 states disqualification if weight is less than specified in C4.1 except for accidental loss of a component."
+          },
+          {
+            "article": "C4.1",
+            "supported": true,
+            "note": "Article C4.1 defines Minimum Mass as 726kg plus Nominal Tyre Mass during Sprint Qualifying and Qualifying, and 724kg plus Nominal Tyre Mass otherwise."
+          },
+          {
+            "article": "B3.2.4",
+            "supported": true,
+            "note": "Article B3.2.4 prohibits adding/removing substances after selection for weighing or after timed sessions except by scrutineers."
+          },
+          {
+            "article": "B3.2.1",
+            "supported": true,
+            "note": "Article B3.2.1 details the weighing procedure after sessions and driver requirements."
+          }
+        ]
+      },
+      "q100": {
+        "id": "q100",
+        "cites": [
+          "E3.1.1",
+          "App.E1",
+          "D5.1.1"
+        ],
+        "retrieved": [
+          "D5.1.1",
+          "E3.1.1",
+          "C5.14",
+          "App.A1",
+          "App.E1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "E3.1.1",
+            "supported": true,
+            "note": "The article explicitly lists all the excluded costs for Power Unit Manufacturers matching the answer's detailed list."
+          },
+          {
+            "article": "App.E1",
+            "supported": true,
+            "note": "The article defines Sustainability Initiative Costs and the types of costs included, supporting the answer's description."
+          },
+          {
+            "article": "D5.1.1",
+            "supported": true,
+            "note": "The article lists costs related to Competition or Testing of Current Cars for F1 Teams, supporting the answer's mention of these costs being excluded for F1 Teams and relevant context for Power Unit Manufacturers."
+          }
+        ]
+      },
+      "q101": {
+        "id": "q101",
+        "cites": [
+          "E2.3.2"
+        ],
+        "retrieved": [
+          "E2.3.2",
+          "D4.1.3",
+          "D6.1.1",
+          "E4.1.1",
+          "E4.1.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "E2.3.2",
+            "supported": true,
+            "note": "Article E2.3.2 states that the Power Unit Cost Cap is converted from US Dollars into the manufacturer's Presentation Currency at the Initial Applicable Rate and provides illustrative amounts for 2026 in various currencies."
+          }
+        ]
+      },
+      "q102": {
+        "id": "q102",
+        "cites": [
+          "E6.5.3"
+        ],
+        "retrieved": [
+          "E6.5.7",
+          "E6.5.1",
+          "E6.5.2",
+          "E6.5.3",
+          "D8.1.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "E6.5.3",
+            "supported": true,
+            "note": "Article E6.5.3 explicitly states the conditions and factors for granting immunity to a natural person disclosing facts or evidence related to an infringement."
+          }
+        ]
+      },
+      "q103": {
+        "id": "q103",
+        "cites": [
+          "E4.1.1",
+          "E2.4.5",
+          "E3.1.2"
+        ],
+        "retrieved": [
+          "D4.2.4",
+          "E2.4.5",
+          "D6.1.1",
+          "E4.1.1",
+          "E3.1.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "E2.4.5",
+            "supported": true,
+            "note": "Article E2.4.5 explicitly states the requirement for costs incurred by entities within the Power Unit Manufacturer's Legal Group but outside its Reporting Group to be either recharged at Fair Value or included as an adjustment at Fair Value in Relevant Costs, excluding Finance Costs and Marketing Activities."
+          },
+          {
+            "article": "E4.1.1",
+            "supported": true,
+            "note": "Article E4.1.1.a.i supports the methodology for including Related Party Transactions at the higher of contracted cost and Fair Value, consistent with the recharge or adjustment at Fair Value mentioned."
+          },
+          {
+            "article": "E3.1.2",
+            "supported": true,
+            "note": "Article E3.1.2 lists costs directly attributable to Marketing Activities as Excluded Costs, supporting the exclusion of such costs from the treatment described."
+          }
+        ]
+      },
+      "q104": {
+        "id": "q104",
+        "cites": [
+          "A7.12.7",
+          "E9.1.1",
+          "D12.1.1"
+        ],
+        "retrieved": [
+          "E9.1.1",
+          "D12.1.1",
+          "A7.12.7",
+          "C5.14",
+          "C10.7.6"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "3",
+            "supported": true,
+            "note": "Article A7.12.7 explicitly lists these aggravating factors for sanctions."
+          },
+          {
+            "article": "1",
+            "supported": true,
+            "note": "Article E9.1.1 details possible penalties for Power Unit Manufacturers including financial and sporting penalties."
+          },
+          {
+            "article": "2",
+            "supported": true,
+            "note": "Article D12.1.1 details possible penalties for F1 Teams including financial and sporting penalties."
+          }
+        ]
+      },
+      "q105": {
+        "id": "q105",
+        "cites": [],
+        "retrieved": [
+          "D8.6.1",
+          "D8.3.1",
+          "D1.2.1",
+          "D8.1.3",
+          "D8.2.4"
+        ],
+        "fabricated": [],
+        "verdicts": []
+      },
+      "q106": {
+        "id": "q106",
+        "cites": [
+          "D12.1.1",
+          "D10.3.2"
+        ],
+        "retrieved": [
+          "D6.1.1",
+          "App.E1",
+          "D12.1.1",
+          "D10.3.2",
+          "D5.1.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "D12.1.1",
+            "supported": true,
+            "note": "Article states financial penalties are fines determined case by case and lists possible sanctions without fixed amounts."
+          },
+          {
+            "article": "D10.3.2",
+            "supported": true,
+            "note": "Article confirms Minor Overspend Breach leads to financial penalty and minor sporting penalties without specifying fixed amounts."
+          }
+        ]
+      },
+      "q107": {
+        "id": "q107",
+        "cites": [
+          "D9.7.2"
+        ],
+        "retrieved": [
+          "D9.7.2",
+          "D9.6.2.1",
+          "E7.2.14",
+          "D9.6.4.8",
+          "E7.2.7"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "D9.7.2",
+            "supported": true,
+            "note": "The article explicitly states the date of the hearing may be made public for an F1 Team but not for an Individual F1 Team Member."
+          }
+        ]
+      },
+      "q108": {
+        "id": "q108",
+        "cites": [],
+        "retrieved": [
+          "D10.3.1",
+          "D10.3.3",
+          "D8.6.5",
+          "D10.3.2",
+          "D10.3.4"
+        ],
+        "fabricated": [],
+        "verdicts": []
+      },
+      "q109": {
+        "id": "q109",
+        "cites": [
+          "D9",
+          "D9.6.2.4",
+          "E7.2.2",
+          "D9.6.2.1",
+          "A7.4.2",
+          "A5.2.1"
+        ],
+        "retrieved": [
+          "A7.4.2",
+          "D9.6.2.1",
+          "A5.2.1",
+          "E7.2.2",
+          "App.A1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "D9.6.2.1",
+            "supported": true,
+            "note": "Article D9.6.2.1 explicitly lists the parties allowed at the hearing involving F1 Teams under Financial Regulations."
+          },
+          {
+            "article": "E7.2.2",
+            "supported": true,
+            "note": "Article E7.2.2 similarly lists the parties allowed at hearings involving Power Unit Manufacturers."
+          },
+          {
+            "article": "A5.2.1",
+            "supported": true,
+            "note": "Article A5.2.1 states that the FIA is responsible for enforcing the FIA Rules and Regulations, including Financial Regulations."
+          },
+          {
+            "article": "A7.4.2",
+            "supported": false,
+            "note": "Article A7.4.2 discusses referral of alleged breaches to tribunals but does not specify who may be present at hearings."
+          }
+        ]
+      },
+      "q110": {
+        "id": "q110",
+        "cites": [
+          "A1.2.2"
+        ],
+        "retrieved": [
+          "App.A1",
+          "A1.2.2",
+          "A1.1.3",
+          "A1.2.1",
+          "A5.2.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "A1.2.2",
+            "supported": true,
+            "note": "Article A1.2.2 explicitly lists the main sections of the FIA F1 Regulations as stated in the answer."
+          },
+          {
+            "article": "A1.1.3",
+            "supported": true,
+            "note": "Article A1.1.3 states that Section A contains general provisions applying to the Championship and all other sections unless stated otherwise, matching the answer's claim."
+          },
+          {
+            "article": "App.A1",
+            "supported": true,
+            "note": "Article App.A1 defines Financial Regulations as those set out in Sections D and E, supporting the answer's statement."
+          }
+        ]
+      },
+      "q111": {
+        "id": "q111",
+        "cites": [
+          "A7.9.2"
+        ],
+        "retrieved": [
+          "A7.9.2",
+          "A8.2.9",
+          "D10.1.1",
+          "A8.2.2",
+          "A7.12.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "A7.9.2",
+            "supported": true,
+            "note": "Article A7.9.2 explicitly states the limitation period runs within five years of the later of the Full Year Reporting Deadline or the date the Cost Cap Administration learned of concealed acts or omissions."
+          }
+        ]
+      },
+      "q112": {
+        "id": "q112",
+        "cites": [
+          "A9.8.1",
+          "A7.9",
+          "A9.8.3"
+        ],
+        "retrieved": [
+          "A9.8.1",
+          "A9.8.2",
+          "A7.9.4",
+          "A7.9.2",
+          "A9.8.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "A9.8.1",
+            "supported": true,
+            "note": "States procedural rules apply retroactively unless specified otherwise."
+          },
+          {
+            "article": "A9.8.3",
+            "supported": true,
+            "note": "Confirms statute of limitations is procedural and applies retroactively if not expired by 1 January Year N."
+          },
+          {
+            "article": "A9.8.2",
+            "supported": true,
+            "note": "Specifies substantive rules govern breaches before Year N unless lex mitior applies."
+          }
+        ]
+      },
+      "q113": {
+        "id": "q113",
+        "cites": [
+          "A7.12.6"
+        ],
+        "retrieved": [
+          "A7.12.6",
+          "B1.9.3",
+          "B1.9.7",
+          "E9.1.1",
+          "D12.1.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "A7.12.6",
+            "supported": true,
+            "note": "The article explicitly states that Stewards and FIA Courts may impose sanctions outside the guideline ranges, exercising judgment and discretion."
+          }
+        ]
+      },
+      "q114": {
+        "id": "q114",
+        "cites": [
+          "A6.3.1",
+          "A6",
+          "A6.3"
+        ],
+        "retrieved": [
+          "A6.1.1",
+          "A8.2.1",
+          "A5.2.3",
+          "A5.2.4",
+          "A8.1.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "A5.2.3",
+            "supported": true,
+            "note": "Article A5.2.3 states the Cost Cap Administration has authority for Financial Regulations investigations and that references to FIA in this context mean the Cost Cap Administration."
+          },
+          {
+            "article": "A5.2.4",
+            "supported": true,
+            "note": "Article A5.2.4 confirms FIA may engage external experts and specialists to assist in its functions, including confidentiality and remuneration."
+          },
+          {
+            "article": "A6.1.1",
+            "supported": true,
+            "note": "Article A6.1.1 states the FIA may open and conduct investigations under FIA F1 Regulations and that Stewards may conduct investigations under ISC, excluded from Article A6 scope."
+          }
+        ]
+      },
+      "q115": {
+        "id": "q115",
+        "cites": [
+          "A1.4.3"
+        ],
+        "retrieved": [
+          "A1.4.3",
+          "A7.12.3",
+          "A7.12.1",
+          "A7.12.2",
+          "A7.12.8"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "A1.4.3",
+            "supported": true,
+            "note": "The article explicitly states the conditions under which financial penalties are imposed on individuals, matching the answer's claim."
+          }
+        ]
+      },
+      "q116": {
+        "id": "q116",
+        "cites": [],
+        "retrieved": [
+          "A1.3.1",
+          "A5.1.1",
+          "D1.1.2",
+          "A3.1.3",
+          "A4.5.2"
+        ],
+        "fabricated": [],
+        "verdicts": []
+      },
+      "q118": {
+        "id": "q118",
+        "cites": [
+          "F4.4.2"
+        ],
+        "retrieved": [
+          "C17.6.7",
+          "C17.3.5",
+          "C15.1.7",
+          "C8.4.1",
+          "F4.4.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "F4.4.2",
+            "supported": true,
+            "note": "The article explicitly lists the required declaration details for compute resources by F1 Teams to the FIA, matching the answer's claims."
+          }
+        ]
+      },
+      "q119": {
+        "id": "q119",
+        "cites": [
+          "F4.6.1",
+          "F4.6.3"
+        ],
+        "retrieved": [
+          "F4.6.1",
+          "App.D1",
+          "F4.6.3",
+          "F4.1.2",
+          "F5.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "F4.6.1",
+            "supported": true,
+            "note": "Article F4.6.1 explicitly defines coefficient C based on championship position and its application to RWTT and RCFD limits, including rounding rules and values."
+          },
+          {
+            "article": "F4.6.3",
+            "supported": true,
+            "note": "Article F4.6.3 describes adjustments required if championship order changes after the 3rd Aerodynamic Testing Period, supporting the claim about FIA requiring adjustments and amortisation."
+          }
+        ]
+      },
+      "q120": {
+        "id": "q120",
+        "cites": [
+          "F3.1.4",
+          "F3.2.6",
+          "F3.2.5"
+        ],
+        "retrieved": [
+          "F3.2.5",
+          "F3.2.1",
+          "F3.1.2",
+          "F3.1.4",
+          "F3.2.6"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "F3.1.4",
+            "supported": true,
+            "note": "Article F3.1.4 lists the allowed activities during shutdown for F1 Teams matching the answer's details."
+          },
+          {
+            "article": "F3.2.6",
+            "supported": true,
+            "note": "Article F3.2.6 lists the allowed activities during shutdown for PU Manufacturers matching the answer's details."
+          },
+          {
+            "article": "F3.2.5",
+            "supported": true,
+            "note": "Article F3.2.5.a states the exclusion for work at the circuit immediately following shutdown for PU Manufacturers as cited."
+          }
+        ]
+      },
+      "q121": {
+        "id": "q121",
+        "cites": [
+          "F5.1.7",
+          "F5.3.2"
+        ],
+        "retrieved": [
+          "F5.3.2",
+          "F5.1.7",
+          "F5.1.4",
+          "F5.1.3",
+          "C5.13.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "F5.1.7",
+            "supported": true,
+            "note": "Explicitly states allowance for one additional test bench to test the Energy Store in isolation."
+          },
+          {
+            "article": "F5.3.2",
+            "supported": false,
+            "note": "Discusses testing for sole purpose but does not specify limits on number of battery-only setups."
+          }
+        ]
+      },
+      "q122": {
+        "id": "q122",
+        "cites": [
+          "F4.1.3",
+          "F4.4.6"
+        ],
+        "retrieved": [
+          "F4.1.3",
+          "F4.5.1",
+          "F4.5.3",
+          "F4.1.2",
+          "F4.4.6"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "F4.1.3",
+            "supported": true,
+            "note": "The article explicitly states the restrictions on modifying RATGs and the conditions under which modifications count as new RATGs or are permitted."
+          },
+          {
+            "article": "F4.4.6",
+            "supported": true,
+            "note": "The article allows geometry manipulations solely to reproduce the same geometry within a 1.5mm tolerance, supporting the claim about permitted geometry manipulations."
+          }
+        ]
+      },
+      "q123": {
+        "id": "q123",
+        "cites": [
+          "F6.2.6",
+          "F6.2.7",
+          "F6.2.3",
+          "F6.2.10"
+        ],
+        "retrieved": [
+          "F6.2.7",
+          "F6.2.6",
+          "F6.2.10",
+          "F6.2.3",
+          "F6.2.5"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "F6.2.6",
+            "supported": true,
+            "note": "Article F6.2.6 states that when the Restricted Shared Area is used by Restricted F1 Workforce, it is not accessible to Restricted Non-F1 Workforce until vacated."
+          },
+          {
+            "article": "F6.2.7",
+            "supported": true,
+            "note": "Article F6.2.7 details the conditions under which Approved Operational Support Personnel (Restricted F1 Workforce members) may access the Restricted Shared Area when used by Restricted Non-F1 Workforce, including restrictions on activities and data use."
+          },
+          {
+            "article": "F6.2.3",
+            "supported": true,
+            "note": "Article F6.2.3 states that Restricted F1 Workforce render services from Restricted F1 Area segregated from Restricted Non-F1 Area, and Restricted Non-F1 Workforce cannot access Restricted F1 Area during the reporting period."
+          },
+          {
+            "article": "F6.2.10",
+            "supported": true,
+            "note": "Article F6.2.10 describes the hosting of Restricted F1 and Non-F1 Areas and the segregation requirements, supporting the implication about access by Non-Restricted Workforce."
+          }
+        ]
+      },
+      "q124": {
+        "id": "q124",
+        "cites": [
+          "F6.5.2",
+          "D5.1.1"
+        ],
+        "retrieved": [
+          "F6.2.3",
+          "F6.5.1",
+          "F6.5.2",
+          "D14.1.1",
+          "D14.1.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "F6.5.2",
+            "supported": true,
+            "note": "The answer accurately summarizes all conditions listed in Article F6.5.2 for redeployment from Restricted Non-F1 Workforce to Restricted F1 Workforce."
+          }
+        ]
+      },
+      "q125": {
+        "id": "q125",
+        "cites": [
+          "E5.3.1",
+          "E4.1.1",
+          "B5.9.6",
+          "E5.3.2",
+          "E5.3.3"
+        ],
+        "retrieved": [
+          "E5.3.1",
+          "E5.3.2",
+          "E5.3.3",
+          "E4.1.1",
+          "B5.9.6"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "E5.3.1",
+            "supported": true,
+            "note": "Article discusses reporting deadlines and extensions for Power Unit Manufacturers related to financial periods."
+          },
+          {
+            "article": "E5.3.2",
+            "supported": true,
+            "note": "Article discusses reporting deadline extensions for Power Unit Manufacturers."
+          },
+          {
+            "article": "E5.3.3",
+            "supported": true,
+            "note": "Article discusses reporting deadline extensions and compliance reviews for Power Unit Manufacturers."
+          },
+          {
+            "article": "E4.1.1",
+            "supported": true,
+            "note": "Article discusses cost adjustments and relevant costs for Power Unit Manufacturers, not reporting timing."
+          },
+          {
+            "article": "B5.9.6",
+            "supported": true,
+            "note": "Article relates to sporting regulations about TTCS, unrelated to reporting timing."
+          }
+        ]
+      },
+      "q126": {
+        "id": "q126",
+        "cites": [
+          "B1.8.4"
+        ],
+        "retrieved": [
+          "B1.8.4",
+          "B4.1.2",
+          "B5.13.2",
+          "B5.13.2",
+          "B5.16.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B1.8.4",
+            "supported": true,
+            "note": "Article B1.8.4 clearly defines the requirements for single and double waved yellow flags, including speed reduction and lap time deletion for double waved yellow flags."
+          }
+        ]
+      },
+      "q127": {
+        "id": "q127",
+        "cites": [
+          "B2.5.3"
+        ],
+        "retrieved": [
+          "B2.5.3",
+          "B2.5.3",
+          "B5.15.2",
+          "B3.4.3",
+          "B2.5.5"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B2.5.3",
+            "supported": true,
+            "note": "Article B2.5.3 explicitly states the maximum total race duration including suspensions is three hours before the end-of-session signal is shown to the leader."
+          }
+        ]
+      },
+      "q128": {
+        "id": "q128",
+        "cites": [
+          "B1.5.4",
+          "B1.6.2",
+          "B1.6"
+        ],
+        "retrieved": [
+          "B1.5.4",
+          "B1.1.3",
+          "B1.5.1",
+          "B1.6.2",
+          "B1.5.8"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B1.5.4",
+            "supported": true,
+            "note": "The article explicitly lists who is allowed on track, Pit Entry Road, and Pit Exit Road during the specified periods."
+          },
+          {
+            "article": "B1.6.2",
+            "supported": true,
+            "note": "The article states that no one under 16 is permitted in the Pit Lane during the specified times, supporting the claim about age restrictions."
+          }
+        ]
+      },
+      "q129": {
+        "id": "q129",
+        "cites": [
+          "B11.2.7"
+        ],
+        "retrieved": [
+          "B11.2.7",
+          "B11.2.7",
+          "F3.1.1",
+          "B11.2.7",
+          "B11.4.10"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B11.2.7",
+            "supported": true,
+            "note": "Article B11.2.7 Iss 09 p.77 [1] states the private collective test details including one car per day and three days running per competitor."
+          },
+          {
+            "article": "B11.2.7",
+            "supported": true,
+            "note": "Article B11.2.7 Iss 09 p.98 [2] states the public collective test details including one car per day and four consecutive days duration."
+          }
+        ]
+      },
+      "q130": {
+        "id": "q130",
+        "cites": [
+          "B3.3.2",
+          "B3.3.1"
+        ],
+        "retrieved": [
+          "B3.3.2",
+          "B3.3.1",
+          "B3.3.3",
+          "B3.5.4",
+          "App.B2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B3.3.2",
+            "supported": true,
+            "note": "The article explicitly lists the prohibited covers and obstructions as stated."
+          },
+          {
+            "article": "B3.3.1",
+            "supported": true,
+            "note": "The article states no covers or obstructions obscuring any part of the car are allowed unless mechanically necessary."
+          }
+        ]
+      },
+      "q131": {
+        "id": "q131",
+        "cites": [
+          "B1.6.2",
+          "B1.6.3",
+          "B1.6"
+        ],
+        "retrieved": [
+          "B4.3.2",
+          "B1.6.2",
+          "B1.6.3",
+          "B1.9.5",
+          "B1.8.7"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B1.6.2",
+            "supported": true,
+            "note": "Article B1.6.2 details unsafe release penalties during LTCS and TTCS including grid drops, Stop-and-Go penalties, fines, and additional penalties for continuing to drive."
+          },
+          {
+            "article": "B1.9.5",
+            "supported": true,
+            "note": "Article B1.9.5 lists penalties during TTCS including Stop-and-Go and other time penalties applicable for incidents, supporting the claim about possible penalties for unsafe releases."
+          },
+          {
+            "article": "B1.6.3",
+            "supported": true,
+            "note": "Article B1.6.3e states cars may only be driven out of the Pit Lane when the light is green, implying unsafe release if not followed."
+          }
+        ]
+      },
+      "q132": {
+        "id": "q132",
+        "cites": [
+          "B5.5.5"
+        ],
+        "retrieved": [
+          "B5.5.5",
+          "B1.9.6",
+          "B5.11.1",
+          "B1.9.5",
+          "B1.9.6"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B5.5.5",
+            "supported": true,
+            "note": "Article B5.5.5 explicitly states the penalties for team personnel touching a car or equipment after the 15-second signal on the grid or in the pit lane Fast Lane, matching the answer's claims."
+          }
+        ]
+      },
+      "q133": {
+        "id": "q133",
+        "cites": [
+          "B5.5",
+          "B5.9.1",
+          "B5.8",
+          "B5.6",
+          "B5.7",
+          "B5.9"
+        ],
+        "retrieved": [
+          "B5.7.1",
+          "B5.8.1",
+          "B3.1.5",
+          "B5.15.5",
+          "B5.9.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B5.7.1",
+            "supported": true,
+            "note": "Article B5.7.1 details the procedure for an immobilised car on the grid including driver signals, marshal actions, and conditions for rejoining TTCS."
+          },
+          {
+            "article": "B5.8.1",
+            "supported": true,
+            "note": "Article B5.8.1 describes the aborted start procedure including signals, car positions, team access, messaging, and restart timing."
+          },
+          {
+            "article": "B5.9.3",
+            "supported": true,
+            "note": "Article B5.9.3 states that if another problem arises not requiring an aborted start, the Race Director may call for an extra formation lap."
+          }
+        ]
+      },
+      "q134": {
+        "id": "q134",
+        "cites": [
+          "B9.5.2"
+        ],
+        "retrieved": [
+          "B9.5.5",
+          "B9.5.2",
+          "B9.5.1",
+          "B1.5.4",
+          "B5.5.4"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B9.5.2",
+            "supported": true,
+            "note": "Article B9.5.2.a explicitly states Operational and Trainee Personnel may enter the paddock 30 minutes prior to the end of each Restricted Period solely to ease congestion at the turnstiles."
+          }
+        ]
+      },
+      "q135": {
+        "id": "q135",
+        "cites": [
+          "B9.2.1",
+          "B9.5.2"
+        ],
+        "retrieved": [
+          "B9.2.1",
+          "B9.2.1",
+          "B9.2.1",
+          "B1.5.4",
+          "B9.5.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B9.2.1",
+            "supported": false,
+            "note": "Article number cited without page; passages show different page numbers for B9.2.1 with differing limits (58, 59, 60) but answer cites them separately as [1],[2],[3]."
+          },
+          {
+            "article": "B9.2.1",
+            "supported": true,
+            "note": "Passage [1] states limit of 58 Operational Personnel and unlimited during specified period."
+          },
+          {
+            "article": "B9.2.1",
+            "supported": true,
+            "note": "Passage [3] states limit of 59 Operational Personnel and unlimited during specified period."
+          },
+          {
+            "article": "B9.2.1",
+            "supported": true,
+            "note": "Passage [2] states limit of 60 Operational Personnel and unlimited during specified period."
+          },
+          {
+            "article": "B9.5.2",
+            "supported": true,
+            "note": "Passage [5] states Operational Personnel may be present during restricted periods for non-operational activities but must not conduct operational work."
+          }
+        ]
+      },
+      "q136": {
+        "id": "q136",
+        "cites": [],
+        "retrieved": [
+          "B5.5.3",
+          "B5.15.2",
+          "B3.4.3",
+          "B3.3.3",
+          "B3.4.4"
+        ],
+        "fabricated": [],
+        "verdicts": []
+      },
+      "q137": {
+        "id": "q137",
+        "cites": [
+          "B8.1.1",
+          "A2.1.3",
+          "B1.7.4"
+        ],
+        "retrieved": [
+          "A2.1.3",
+          "B8.1.1",
+          "B9.2.1",
+          "B9.2.1",
+          "B1.7.4"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B8.1.1",
+            "supported": true,
+            "note": "Article B8.1.1 explicitly states the conditions under which more than two cars may be available, matching the answer's claim."
+          },
+          {
+            "article": "A2.1.3",
+            "supported": true,
+            "note": "Article A2.1.3 confirms that only two cars per team may be entered in the Championship, supporting the answer's statement."
+          },
+          {
+            "article": "B1.7.4",
+            "supported": true,
+            "note": "Article B1.7.4 allows additional drivers but does not permit more than two cars, consistent with the answer's note."
+          }
+        ]
+      },
+      "q138": {
+        "id": "q138",
+        "cites": [
+          "B11.2.7",
+          "B11.2",
+          "B11.4"
+        ],
+        "retrieved": [
+          "B11.4.10",
+          "B11.2.7",
+          "B11.2.7",
+          "B11.2.7",
+          "B11.2.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B11.2.7",
+            "supported": true,
+            "note": "Articles B11.2.7d and related passages describe Out-of-Competition Tyre Testing conditions, driver eligibility, timing, and technical requirements."
+          },
+          {
+            "article": "B11.4.10",
+            "supported": true,
+            "note": "Article B11.4.10c details testing conditions for mule cars after the first Competition, supporting timing and technical compliance claims."
+          },
+          {
+            "article": "B11.2.1",
+            "supported": true,
+            "note": "Article B11.2.1 specifies allowed times for TCC running and restrictions during Championship Competitions."
+          },
+          {
+            "article": "B11.2.7",
+            "supported": true,
+            "note": "Article B11.2.7a and related passages describe pre-season and post-season tests including wet-weather tyre testing days."
+          }
+        ]
+      },
+      "q139": {
+        "id": "q139",
+        "cites": [
+          "B5.13.6",
+          "B5.15.2",
+          "B5.15.5",
+          "B5.15",
+          "B5.5.2"
+        ],
+        "retrieved": [
+          "B5.15.5",
+          "B5.5.2",
+          "B5.13.6",
+          "B5.15.2",
+          "B5.15.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B5.13.6",
+            "supported": true,
+            "note": "Describes Safety Car withdrawal procedure and signals."
+          },
+          {
+            "article": "B5.15.5",
+            "supported": true,
+            "note": "Details rolling start resumption procedure and signals."
+          },
+          {
+            "article": "B5.15.2",
+            "supported": true,
+            "note": "Mentions compulsory use of wet-weather tyres if conditions require before resumption."
+          },
+          {
+            "article": "B5.5.2",
+            "supported": true,
+            "note": "Specifies use of wet-weather tyres when formation lap behind Safety Car is used due to unsuitable track conditions."
+          }
+        ]
+      },
+      "q140": {
+        "id": "q140",
+        "cites": [
+          "B5.13.8",
+          "B5.13.6"
+        ],
+        "retrieved": [
+          "B5.13.6",
+          "B5.13.8",
+          "B1.6.3",
+          "B5.2.1",
+          "B5.7.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B5.13.8",
+            "supported": true,
+            "note": "Article B5.13.8 details the Safety Car behavior and signals on the last lap, including orange lights status and Race Director instructions."
+          },
+          {
+            "article": "B5.13.6",
+            "supported": true,
+            "note": "Article B5.13.6 describes the extinguishing of orange lights as a signal that the Safety Car will enter the Pit Lane at the end of the lap in non-last lap situations."
+          }
+        ]
+      },
+      "q141": {
+        "id": "q141",
+        "cites": [
+          "B3.2.1",
+          "B10.1.3",
+          "B3.2",
+          "B10.1"
+        ],
+        "retrieved": [
+          "B10.1.3",
+          "B10.1.4",
+          "B10.1.2",
+          "B10.1.1",
+          "B10.2.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B10.1.3",
+            "supported": true,
+            "note": "Article B10.1.3b explicitly states that all drivers eliminated in Q1 or Q2 must make themselves available for media interviews immediately after being weighed in accordance with B3.2.1c following the end of the period in which they were eliminated."
+          }
+        ]
+      },
+      "q142": {
+        "id": "q142",
+        "cites": [
+          "C5.20.9"
+        ],
+        "retrieved": [
+          "C5.20.10",
+          "C5.20.9",
+          "C5.20.4",
+          "C5.19.6",
+          "C5.20.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C5.20.9",
+            "supported": true,
+            "note": "The article explicitly states the requirements for the gas evacuation system, its responsibility, FMEA detail, and FIA approval deadline as described in the answer."
+          }
+        ]
+      },
+      "q143": {
+        "id": "q143",
+        "cites": [
+          "C3.10.1"
+        ],
+        "retrieved": [
+          "C3.10.9",
+          "C3.10.1",
+          "C3.18.10",
+          "C3.10.1",
+          "C3.11.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C3.10.1",
+            "supported": true,
+            "note": "Article C3.10.1(k) explicitly states the minimum distance between adjacent Front Wing Profiles volumes must be between 5mm and 15mm when measured with a spherical gauge."
+          }
+        ]
+      },
+      "q144": {
+        "id": "q144",
+        "cites": [
+          "C5.5.1",
+          "C5.18.7"
+        ],
+        "retrieved": [
+          "C5.18.7",
+          "App.C1",
+          "C5.18.2",
+          "C5.5.1",
+          "C5.18.8"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C5.18.7",
+            "supported": true,
+            "note": "Article C5.18.7 explicitly states the minimum total mass of the MGU-K depending on the location of the MGU-K Mechanical Transmission speed ratio parts and the allocation of items 29 and 31."
+          }
+        ]
+      },
+      "q145": {
+        "id": "q145",
+        "cites": [
+          "C13.4.1",
+          "C13.3.1",
+          "C13.3.2"
+        ],
+        "retrieved": [
+          "C13.4.2",
+          "C13.4.10",
+          "C13.4.3",
+          "C13.4.1",
+          "C13.3.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C13.4.1",
+            "supported": true,
+            "note": "The article explicitly states the deflection limits and conditions for static load tests, including the 3.6mm maximum if original deflection was less than 3mm."
+          }
+        ]
+      },
+      "q146": {
+        "id": "q146",
+        "cites": [
+          "C10.8.1"
+        ],
+        "retrieved": [
+          "B6.3.1",
+          "C10.8.1",
+          "B6.2.6",
+          "B6.6.5",
+          "B11.8.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C10.8.1",
+            "supported": true,
+            "note": "Article explicitly prohibits modification or treatment of tyres such as cutting, grooving, or applying solvents or softeners."
+          }
+        ]
+      },
+      "q147": {
+        "id": "q147",
+        "cites": [
+          "C15.2",
+          "C15.4",
+          "C15.1.1",
+          "C15.7.7"
+        ],
+        "retrieved": [
+          "C15.4",
+          "C15.1.1",
+          "C15.7.7",
+          "C3.19.3",
+          "C15.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C15.4",
+            "supported": true,
+            "note": "Lists monolithic ceramic, ceramic matrix composites, and carbon-carbon composites as allowed for friction materials including clutch friction materials."
+          },
+          {
+            "article": "C15.7.7",
+            "supported": true,
+            "note": "States reciprocating and rotating components must not be made from ceramic materials except clutch discs and seals are exempted."
+          },
+          {
+            "article": "C15.1.1",
+            "supported": true,
+            "note": "Confirms materials outside the Power Unit perimeter must comply with C15.2 or exceptions in C15.4."
+          }
+        ]
+      },
+      "q148": {
+        "id": "q148",
+        "cites": [
+          "C14.2.2",
+          "C3.7.5"
+        ],
+        "retrieved": [
+          "C3.7.5",
+          "C14.2.2",
+          "C14.2.3",
+          "C14.2.1",
+          "App.A4"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C14.2.2",
+            "supported": true,
+            "note": "Article C14.2.2 fully details the size, shape, curvature, and angular requirements of the reflective surface as described in the answer."
+          },
+          {
+            "article": "C3.7.5",
+            "supported": true,
+            "note": "Article C3.7.5 specifies the Mirror Body must lie within RV-MIRROR-BODY and enclose the lateral safety light, supporting the claims about the Mirror Body's dimensional and positional requirements."
+          }
+        ]
+      },
+      "q149": {
+        "id": "q149",
+        "cites": [
+          "C13.6.3"
+        ],
+        "retrieved": [
+          "C13.6.3",
+          "C12.3.2",
+          "C13.6.3",
+          "C13.5.2",
+          "C13.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C13.6.3",
+            "supported": true,
+            "note": "Both passages [1] and [3] from Article C13.6.3 describe the load applied through a ball-joint using a 200mm pad at XA=-900 and mid-height of the Front Impact Structure, with pad stiffness chosen by the team and rubber or foam allowed."
+          }
+        ]
+      },
+      "q150": {
+        "id": "q150",
+        "cites": [
+          "C8.16.8"
+        ],
+        "retrieved": [
+          "C8.16.8",
+          "C8.16.7",
+          "C8.16.10",
+          "C8.16.6",
+          "C8.16.9"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C8.16.8",
+            "supported": true,
+            "note": "The article explicitly states the mounting position and alignment requirements for the camera in position 3 as described."
+          }
+        ]
+      },
+      "q151": {
+        "id": "q151",
+        "cites": [
+          "C10.2.6"
+        ],
+        "retrieved": [
+          "C10.3.6",
+          "C10.3.1",
+          "C10.2.6",
+          "C8.14.3",
+          "F4.3.5"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C10.2.6",
+            "supported": true,
+            "note": "Article C10.2.6(b) explicitly limits ride height variation caused by suspension kinematics to 2mm over \u00b112\u00b0 steering angle."
+          }
+        ]
+      },
+      "q152": {
+        "id": "q152",
+        "cites": [
+          "C3.18.14"
+        ],
+        "retrieved": [
+          "C3.18.14",
+          "C3.18.11",
+          "C3.18.4",
+          "C3.18.3",
+          "C3.18.13"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C3.18.14",
+            "supported": true,
+            "note": "The article explicitly states the 2mm deflection limit for rear wing skins under a 60N force applied with a 50mm vacuum cup, and the measurement method."
+          }
+        ]
+      },
+      "q153": {
+        "id": "q153",
+        "cites": [
+          "C17.2.3",
+          "C17.1.9"
+        ],
+        "retrieved": [
+          "C17.1.9",
+          "C17.2.3",
+          "C17.2.5",
+          "C17.6.7",
+          "C17.3.5"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C17.2.3",
+            "supported": true,
+            "note": "Article C17.2.3 explicitly defines prohibited reverse engineering methods and compliance requirements."
+          },
+          {
+            "article": "C17.1.9",
+            "supported": true,
+            "note": "Article C17.1.9 prohibits outsourcing LTC work to other F1 Teams or related parties and requires IP protection processes."
+          }
+        ]
+      },
+      "q154": {
+        "id": "q154",
+        "cites": [
+          "C3.11.6"
+        ],
+        "retrieved": [
+          "C3.11.6",
+          "C3.18.3",
+          "C3.10.10",
+          "C3.18.11",
+          "C3.18.10"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C3.11.6",
+            "supported": true,
+            "note": "Article C3.11.6(d) explicitly states the maximum transition time of 400ms for Rear Wing Flap adjustment as described."
+          }
+        ]
+      },
+      "q155": {
+        "id": "q155",
+        "cites": [
+          "C12.4.1"
+        ],
+        "retrieved": [
+          "C12.4.1",
+          "C12.2.5",
+          "C3.5.9",
+          "C12.2.2",
+          "C12.2.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C12.4.1",
+            "supported": true,
+            "note": "Article C12.4.1 explicitly states the minimum enclosed areas at Z=950 and Z=910 with the specified values and the requirement for the 70mm square at Z=910."
+          }
+        ]
+      },
+      "q156": {
+        "id": "q156",
+        "cites": [
+          "C9.2.2"
+        ],
+        "retrieved": [
+          "C9.2.2",
+          "C9.2.1",
+          "C5.16",
+          "C9.2.5",
+          "C5.13.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C9.2.2",
+            "supported": true,
+            "note": "The article explicitly lists the arrangements a, b, and c to prevent interaction between clutch paddles and other driver control devices as described in the answer."
+          }
+        ]
+      },
+      "q157": {
+        "id": "q157",
+        "cites": [
+          "C8.2.1",
+          "C8.2.2"
+        ],
+        "retrieved": [
+          "C8.2.1",
+          "C8.2.2",
+          "C8.4.1",
+          "C8.6.1",
+          "B11.7.4"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C8.2.2",
+            "supported": true,
+            "note": "Article C8.2.2 states the homologation, sealing, identification, and prohibition on modification of ECUs, sensors, and actuators."
+          },
+          {
+            "article": "C8.2.1",
+            "supported": true,
+            "note": "Article C8.2.1 states the FIA Standard ECU may only be used with FIA approved software and connected as specified by the FIA."
+          }
+        ]
+      },
+      "q158": {
+        "id": "q158",
+        "cites": [
+          "C3.17.3",
+          "C10.3.6"
+        ],
+        "retrieved": [
+          "C3.17.3",
+          "C10.3.6",
+          "C2.3.2",
+          "C12.2.6",
+          "C3.5.4"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C3.17.3",
+            "supported": true,
+            "note": "Discusses suspension fairings and their cross-sectional properties but does not mention a flat horizontal baseline for the car's main body."
+          },
+          {
+            "article": "C10.3.6",
+            "supported": true,
+            "note": "Details suspension member cross sections and orientation relative to plane Z=0 but does not define a baseline for the car's main body."
+          }
+        ]
+      },
+      "q159": {
+        "id": "q159",
+        "cites": [
+          "C12.2.2",
+          "C13.2",
+          "C13.6.3",
+          "C12.3.2"
+        ],
+        "retrieved": [
+          "C12.2.2",
+          "C13.6.3",
+          "C12.2.2",
+          "C13.2",
+          "C12.3.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C12.2.2",
+            "supported": true,
+            "note": "Describes survival cell dimensions and structural requirements including a 100mm wide structural section symmetrical about Y=0."
+          },
+          {
+            "article": "C13.2",
+            "supported": true,
+            "note": "Describes the frontal impact test setup with a 50mm thick aluminium plate but does not specify crash-absorbing part size or shape."
+          },
+          {
+            "article": "C13.6.3",
+            "supported": true,
+            "note": "Describes push-off tests on front impact structure at XA=-900 but no size or shape at 50mm from a point."
+          },
+          {
+            "article": "C12.3.2",
+            "supported": true,
+            "note": "Mentions load pad not intruding more than 50mm behind XA=0 but no shape or size of crash-absorbing part."
+          }
+        ]
+      },
+      "q160": {
+        "id": "q160",
+        "cites": [
+          "C13.2",
+          "C13.6.4"
+        ],
+        "retrieved": [
+          "C13.2",
+          "C13.6.5",
+          "C13.6.4",
+          "C13.7.3",
+          "C13.6.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C13.2",
+            "supported": true,
+            "note": "Specifies trolley and test structure mass between 900kg and 925kg."
+          },
+          {
+            "article": "C13.6.4",
+            "supported": true,
+            "note": "Specifies total mass of trolley and test structure as 900kg (+1%/-0), approximately 900kg to 909kg."
+          }
+        ]
+      },
+      "q161": {
+        "id": "q161",
+        "cites": [
+          "C13.8"
+        ],
+        "retrieved": [
+          "C13.8",
+          "C13.7.3",
+          "C13.6.4",
+          "C10.5.5",
+          "C13.7.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C13.8",
+            "supported": true,
+            "note": "The article explicitly details the mass, shape, diameter, speed, impact location, pivot restriction, support conditions, deceleration limits, and post-test conditions for the steering column impact test as described in the answer."
+          }
+        ]
+      },
+      "q162": {
+        "id": "q162",
+        "cites": [
+          "App.C5",
+          "App.A1"
+        ],
+        "retrieved": [
+          "App.C5",
+          "App.A1",
+          "C1.3",
+          "D1.6.1",
+          "C15.1.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "App.C5",
+            "supported": true,
+            "note": "Discusses homologation and modification process for power unit parts, showing FIA control over design and approval."
+          },
+          {
+            "article": "App.A1",
+            "supported": true,
+            "note": "Defines F1 Activities including design, manufacture, and supply of power units by manufacturers or their legal groups."
+          }
+        ]
+      },
+      "q163": {
+        "id": "q163",
+        "cites": [
+          "C6.6.4"
+        ],
+        "retrieved": [
+          "C6.6.4",
+          "App.C5",
+          "App.C5",
+          "App.B2",
+          "App.C6"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C6.6.4",
+            "supported": true,
+            "note": "Article C6.6.4 states that additional components such as collector pressurisation system are permitted subject to FIA approval and fuel cell components are allowed if they do not functionally interfere with the system shown."
+          }
+        ]
+      },
+      "q164": {
+        "id": "q164",
+        "cites": [
+          "C4.6",
+          "B1.5.10"
+        ],
+        "retrieved": [
+          "C4.6",
+          "B1.5.10",
+          "C4.1",
+          "C4.2",
+          "App.B2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C4.6",
+            "supported": true,
+            "note": "Specifies Heat Hazard Mass Increase values and composition for TTCS and other sessions."
+          },
+          {
+            "article": "B1.5.10",
+            "supported": true,
+            "note": "Describes declaration of Heat Hazard, driver cooling system requirements, and 0.5 kg ballast if driver elects not to wear personal equipment."
+          },
+          {
+            "article": "C4.1",
+            "supported": true,
+            "note": "States Minimum Mass is increased by Heat Hazard Mass Increase when Heat Hazard is declared."
+          }
+        ]
+      },
+      "q165": {
+        "id": "q165",
+        "cites": [
+          "C17.2.5",
+          "C17.1.9"
+        ],
+        "retrieved": [
+          "C1.4",
+          "C1.3",
+          "C17.2.5",
+          "C17.4.6",
+          "C17.1.9"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C17.2.5",
+            "supported": true,
+            "note": "Article C17.2.5 explicitly states the conditions for use of third-party IP and commercially available sub-components for LTC, matching the answer's claims."
+          },
+          {
+            "article": "C17.1.9",
+            "supported": true,
+            "note": "Article C17.1.9 details the outsourcing conditions for LTC components, including restrictions on third parties and IP protection, as described in the answer."
+          }
+        ]
+      },
+      "q166": {
+        "id": "q166",
+        "cites": [
+          "C8.1.8"
+        ],
+        "retrieved": [
+          "C8.1.8",
+          "B1.7.4",
+          "E9.1.1",
+          "A2.1.3",
+          "C4.4"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C8.1.8",
+            "supported": true,
+            "note": "The article explicitly states the version limits and the Note 1 about the 2026 season starting from the fifth Competition."
+          }
+        ]
+      },
+      "q167": {
+        "id": "q167",
+        "cites": [
+          "C3.6.2"
+        ],
+        "retrieved": [
+          "C3.6.2",
+          "C3.6.1",
+          "C3.6.3",
+          "C3.18.7",
+          "C15.5.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C3.6.2",
+            "supported": true,
+            "note": "The article explicitly states the specific gravity requirements for the Plank material, bonded assembly layers, and pocket filling material as described in the answer."
+          }
+        ]
+      },
+      "q168": {
+        "id": "q168",
+        "cites": [
+          "C10.2.3",
+          "C10.6.1"
+        ],
+        "retrieved": [
+          "C10.2.3",
+          "C10.6.2",
+          "C10.6.1",
+          "C10.2.6",
+          "C10.3.8"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C10.2.3",
+            "supported": true,
+            "note": "Defines outboard suspension components including suspension members, upright, wheel axles, bearings, fasteners, and complete wheels."
+          },
+          {
+            "article": "C10.6.1",
+            "supported": true,
+            "note": "Defines the upright as the structural component in the outboard suspension with specified functions and states only one upright per complete wheel."
+          }
+        ]
+      },
+      "q169": {
+        "id": "q169",
+        "cites": [
+          "C8.16.1",
+          "C8.16.3",
+          "C8.16.7"
+        ],
+        "retrieved": [
+          "C8.16.1",
+          "B3.5.8",
+          "C3.18.15",
+          "C8.16.3",
+          "C8.16.7"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C8.16.1",
+            "supported": true,
+            "note": "Article C8.16.1 specifies the six camera positions and the requirements for cameras and housings at positions 1, 2, 4, 5, helmet, and 6 as described."
+          },
+          {
+            "article": "C8.16.3",
+            "supported": true,
+            "note": "Article C8.16.3 states that camera housings must be identical in size, shape, and mass to the cameras they replace and fitted in the same locations except for the helmet camera."
+          },
+          {
+            "article": "C8.16.7",
+            "supported": true,
+            "note": "Article C8.16.7 details the requirements for position 2 cameras and housings, matching the answer's description."
+          }
+        ]
+      },
+      "q170": {
+        "id": "q170",
+        "cites": [
+          "C15.2.2",
+          "C15.4"
+        ],
+        "retrieved": [
+          "C15.2.2",
+          "C15.4",
+          "C15.1.1",
+          "C3.19.3",
+          "App.F1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C15.2.2",
+            "supported": true,
+            "note": "Article C15.2.2 explicitly lists the metallic materials allowed for additive manufacture and the mass requirement for finished components."
+          },
+          {
+            "article": "C15.4",
+            "supported": true,
+            "note": "Article C15.4 lists specific exceptions but does not add other metal alloys for additive manufacture, supporting the claim that no other metal alloys are mentioned."
+          }
+        ]
+      },
+      "q171": {
+        "id": "q171",
+        "cites": [
+          "C12.2.4",
+          "C12.2.2"
+        ],
+        "retrieved": [
+          "C12.2.4",
+          "C11.3.4",
+          "App.B2",
+          "C13.5.1",
+          "C14.6.5"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C12.2.4",
+            "supported": true,
+            "note": "Article C12.2.4 explicitly states the maximum allowed areas for openings in the Survival Cell for cooling (3000 mm\u00b2), wiring/cables/fluid lines (7000 mm\u00b2), and team sensors (1500 mm\u00b2), and that openings must be minimum size and only for stated purposes."
+          }
+        ]
+      },
+      "q172": {
+        "id": "q172",
+        "cites": [
+          "C18.3.6",
+          "C18.4.11",
+          "C18.5.6",
+          "C18.2.3",
+          "C18.1.9"
+        ],
+        "retrieved": [
+          "C18.1.9",
+          "C18.3.6",
+          "C18.4.11",
+          "C18.5.6",
+          "C18.2.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C18.3.6",
+            "supported": true,
+            "note": "Article prohibits passing or receiving information or methodology to enhance SSPUC performance."
+          },
+          {
+            "article": "C18.4.11",
+            "supported": true,
+            "note": "Article prohibits passing or receiving information or methodology to enhance OSPUC performance."
+          },
+          {
+            "article": "C18.5.6",
+            "supported": true,
+            "note": "Article prohibits passing or receiving information or methodology to enhance DSPUC performance."
+          },
+          {
+            "article": "C18.2.3",
+            "supported": true,
+            "note": "Article prohibits passing or receiving information, data, designs, or services related to LPUC performance enhancement."
+          },
+          {
+            "article": "C18.1.9",
+            "supported": true,
+            "note": "Article requires processes to prevent transfer of IP or knowledge through shared facilities that could enhance PU performance."
+          }
+        ]
+      },
+      "q173": {
+        "id": "q173",
+        "cites": [
+          "C5.1.9",
+          "C5.3.4"
+        ],
+        "retrieved": [
+          "B3.3.3",
+          "B3.5.4",
+          "App.B2",
+          "C5.1.9",
+          "C14.6.5"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C5.1.9",
+            "supported": true,
+            "note": "Article C5.1.9 explicitly lists the permitted dismountable components assembled to the Cylinder Head exposed to the combustion chamber, matching the answer's claim."
+          }
+        ]
+      },
+      "q174": {
+        "id": "q174",
+        "cites": [
+          "C3.10.6"
+        ],
+        "retrieved": [
+          "C3.19.1",
+          "C3.10.6",
+          "C3.10.2",
+          "C3.18.4",
+          "C3.18.13"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C3.10.6",
+            "supported": true,
+            "note": "Article C3.10.6 explicitly states the maximum fillet radii of 40mm and 10mm for the specified intersections."
+          }
+        ]
+      }
+    }
+  }
+}
