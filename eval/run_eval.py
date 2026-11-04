@@ -145,15 +145,36 @@ class Cache:
             handle.write(json.dumps({"k": key, "v": value}, ensure_ascii=False) + "\n")
 
 
+def corpus_fingerprint() -> str:
+    """Short hash of the indexed corpus.
+
+    Re-parsing or re-ingesting changes what retrieval returns, so results
+    cached against an earlier corpus are stale. Without this in the key, a
+    parser fix would be evaluated using the old corpus's answers.
+    """
+
+    chunks = ROOT / "data" / "chunks.jsonl"
+    if not chunks.exists():
+        return "nochunks"
+    digest = hashlib.sha256()
+    with chunks.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()[:8]
+
+
+CORPUS = corpus_fingerprint()
+
+
 def qkey(entry: dict) -> str:
-    """Cache key component that changes when the question text changes.
+    """Cache key component that changes when the question or corpus changes.
 
     Keying on the id alone would silently reuse a stale answer after a
     question is reworded - exactly what happens during gold-set review.
     """
 
     digest = hashlib.sha256(entry["question"].encode("utf-8")).hexdigest()[:8]
-    return f"{entry['id']}.{digest}"
+    return f"{CORPUS}.{entry['id']}.{digest}"
 
 
 def run_concurrent(

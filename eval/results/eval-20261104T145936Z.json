@@ -1,0 +1,1319 @@
+{
+  "run_at": "2026-11-04T14:56:27+00:00",
+  "index": "f1-regs-2026",
+  "chat_deployment": "gpt-4o-mini",
+  "embedding_deployment": "text-embedding-3-small",
+  "top_k": 5,
+  "bootstrap_resamples": 10000,
+  "gold_set_size": 102,
+  "retrieval": {
+    "keyword": {
+      "available": true,
+      "n": 85,
+      "hit_at_k": [
+        0.7529411764705882,
+        0.6588235294117647,
+        0.8470588235294118
+      ],
+      "mrr": [
+        0.6301960784313725,
+        0.5392156862745099,
+        0.7207843137254902
+      ],
+      "per_question": {
+        "q001": 1.0,
+        "q002": 1.0,
+        "q003": 0.0,
+        "q004": 1.0,
+        "q005": 1.0,
+        "q006": 1.0,
+        "q007": 1.0,
+        "q008": 1.0,
+        "q009": 0.0,
+        "q010": 0.0,
+        "q011": 1.0,
+        "q100": 0.0,
+        "q101": 1.0,
+        "q102": 1.0,
+        "q103": 1.0,
+        "q104": 1.0,
+        "q105": 0.0,
+        "q106": 1.0,
+        "q107": 1.0,
+        "q108": 0.0,
+        "q109": 0.0,
+        "q110": 0.0,
+        "q111": 1.0,
+        "q112": 1.0,
+        "q113": 1.0,
+        "q114": 0.0,
+        "q115": 1.0,
+        "q116": 0.0,
+        "q118": 1.0,
+        "q119": 1.0,
+        "q120": 0.0,
+        "q121": 1.0,
+        "q122": 1.0,
+        "q123": 1.0,
+        "q124": 0.0,
+        "q125": 1.0,
+        "q126": 1.0,
+        "q127": 1.0,
+        "q128": 0.0,
+        "q129": 1.0,
+        "q130": 1.0,
+        "q131": 1.0,
+        "q132": 1.0,
+        "q133": 1.0,
+        "q134": 1.0,
+        "q135": 1.0,
+        "q136": 1.0,
+        "q137": 0.0,
+        "q138": 0.0,
+        "q139": 0.0,
+        "q140": 1.0,
+        "q141": 1.0,
+        "q142": 1.0,
+        "q143": 1.0,
+        "q144": 1.0,
+        "q145": 1.0,
+        "q146": 0.0,
+        "q147": 1.0,
+        "q148": 1.0,
+        "q149": 1.0,
+        "q150": 1.0,
+        "q151": 1.0,
+        "q152": 1.0,
+        "q153": 0.0,
+        "q154": 1.0,
+        "q155": 1.0,
+        "q156": 1.0,
+        "q157": 0.0,
+        "q158": 1.0,
+        "q159": 1.0,
+        "q160": 1.0,
+        "q161": 1.0,
+        "q162": 0.0,
+        "q163": 1.0,
+        "q164": 1.0,
+        "q165": 1.0,
+        "q166": 1.0,
+        "q167": 1.0,
+        "q168": 1.0,
+        "q169": 1.0,
+        "q170": 1.0,
+        "q171": 1.0,
+        "q172": 0.0,
+        "q173": 1.0,
+        "q174": 1.0
+      }
+    },
+    "vector": {
+      "available": true,
+      "n": 85,
+      "hit_at_k": [
+        0.9882352941176471,
+        0.9647058823529412,
+        1.0
+      ],
+      "mrr": [
+        0.8478431372549019,
+        0.7874509803921568,
+        0.9029460784313725
+      ],
+      "per_question": {
+        "q001": 1.0,
+        "q002": 1.0,
+        "q003": 1.0,
+        "q004": 1.0,
+        "q005": 1.0,
+        "q006": 1.0,
+        "q007": 1.0,
+        "q008": 1.0,
+        "q009": 1.0,
+        "q010": 1.0,
+        "q011": 1.0,
+        "q100": 1.0,
+        "q101": 1.0,
+        "q102": 1.0,
+        "q103": 1.0,
+        "q104": 1.0,
+        "q105": 1.0,
+        "q106": 1.0,
+        "q107": 1.0,
+        "q108": 1.0,
+        "q109": 1.0,
+        "q110": 1.0,
+        "q111": 1.0,
+        "q112": 1.0,
+        "q113": 1.0,
+        "q114": 1.0,
+        "q115": 1.0,
+        "q116": 1.0,
+        "q118": 1.0,
+        "q119": 1.0,
+        "q120": 1.0,
+        "q121": 1.0,
+        "q122": 1.0,
+        "q123": 1.0,
+        "q124": 0.0,
+        "q125": 1.0,
+        "q126": 1.0,
+        "q127": 1.0,
+        "q128": 1.0,
+        "q129": 1.0,
+        "q130": 1.0,
+        "q131": 1.0,
+        "q132": 1.0,
+        "q133": 1.0,
+        "q134": 1.0,
+        "q135": 1.0,
+        "q136": 1.0,
+        "q137": 1.0,
+        "q138": 1.0,
+        "q139": 1.0,
+        "q140": 1.0,
+        "q141": 1.0,
+        "q142": 1.0,
+        "q143": 1.0,
+        "q144": 1.0,
+        "q145": 1.0,
+        "q146": 1.0,
+        "q147": 1.0,
+        "q148": 1.0,
+        "q149": 1.0,
+        "q150": 1.0,
+        "q151": 1.0,
+        "q152": 1.0,
+        "q153": 1.0,
+        "q154": 1.0,
+        "q155": 1.0,
+        "q156": 1.0,
+        "q157": 1.0,
+        "q158": 1.0,
+        "q159": 1.0,
+        "q160": 1.0,
+        "q161": 1.0,
+        "q162": 1.0,
+        "q163": 1.0,
+        "q164": 1.0,
+        "q165": 1.0,
+        "q166": 1.0,
+        "q167": 1.0,
+        "q168": 1.0,
+        "q169": 1.0,
+        "q170": 1.0,
+        "q171": 1.0,
+        "q172": 1.0,
+        "q173": 1.0,
+        "q174": 1.0
+      }
+    },
+    "hybrid": {
+      "available": true,
+      "n": 85,
+      "hit_at_k": [
+        0.9882352941176471,
+        0.9647058823529412,
+        1.0
+      ],
+      "mrr": [
+        0.8286274509803923,
+        0.7690196078431372,
+        0.884705882352941
+      ],
+      "per_question": {
+        "q001": 1.0,
+        "q002": 1.0,
+        "q003": 1.0,
+        "q004": 1.0,
+        "q005": 1.0,
+        "q006": 1.0,
+        "q007": 1.0,
+        "q008": 1.0,
+        "q009": 1.0,
+        "q010": 1.0,
+        "q011": 1.0,
+        "q100": 1.0,
+        "q101": 1.0,
+        "q102": 1.0,
+        "q103": 1.0,
+        "q104": 1.0,
+        "q105": 1.0,
+        "q106": 1.0,
+        "q107": 1.0,
+        "q108": 1.0,
+        "q109": 1.0,
+        "q110": 1.0,
+        "q111": 1.0,
+        "q112": 1.0,
+        "q113": 1.0,
+        "q114": 1.0,
+        "q115": 1.0,
+        "q116": 1.0,
+        "q118": 1.0,
+        "q119": 1.0,
+        "q120": 1.0,
+        "q121": 1.0,
+        "q122": 1.0,
+        "q123": 1.0,
+        "q124": 0.0,
+        "q125": 1.0,
+        "q126": 1.0,
+        "q127": 1.0,
+        "q128": 1.0,
+        "q129": 1.0,
+        "q130": 1.0,
+        "q131": 1.0,
+        "q132": 1.0,
+        "q133": 1.0,
+        "q134": 1.0,
+        "q135": 1.0,
+        "q136": 1.0,
+        "q137": 1.0,
+        "q138": 1.0,
+        "q139": 1.0,
+        "q140": 1.0,
+        "q141": 1.0,
+        "q142": 1.0,
+        "q143": 1.0,
+        "q144": 1.0,
+        "q145": 1.0,
+        "q146": 1.0,
+        "q147": 1.0,
+        "q148": 1.0,
+        "q149": 1.0,
+        "q150": 1.0,
+        "q151": 1.0,
+        "q152": 1.0,
+        "q153": 1.0,
+        "q154": 1.0,
+        "q155": 1.0,
+        "q156": 1.0,
+        "q157": 1.0,
+        "q158": 1.0,
+        "q159": 1.0,
+        "q160": 1.0,
+        "q161": 1.0,
+        "q162": 1.0,
+        "q163": 1.0,
+        "q164": 1.0,
+        "q165": 1.0,
+        "q166": 1.0,
+        "q167": 1.0,
+        "q168": 1.0,
+        "q169": 1.0,
+        "q170": 1.0,
+        "q171": 1.0,
+        "q172": 1.0,
+        "q173": 1.0,
+        "q174": 1.0
+      }
+    },
+    "semantic": {
+      "available": false,
+      "reason": "no semantic configuration set"
+    }
+  },
+  "answer_coverage": {
+    "generated": 102,
+    "expected": 102
+  },
+  "groundedness": {
+    "n": 85,
+    "fully_grounded": [
+      0.9529411764705882,
+      0.9058823529411765,
+      0.9882352941176471
+    ],
+    "not_unsupported": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "counts": {
+      "grounded": 81,
+      "partial": 4
+    },
+    "verdicts": {
+      "q001": {
+        "id": "q001",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q002": {
+        "id": "q002",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q003": {
+        "id": "q003",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q004": {
+        "id": "q004",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q005": {
+        "id": "q005",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q006": {
+        "id": "q006",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q007": {
+        "id": "q007",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q008": {
+        "id": "q008",
+        "verdict": "grounded"
+      },
+      "q009": {
+        "id": "q009",
+        "verdict": "grounded"
+      },
+      "q010": {
+        "id": "q010",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q011": {
+        "id": "q011",
+        "verdict": "grounded"
+      },
+      "q100": {
+        "id": "q100",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q101": {
+        "id": "q101",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q102": {
+        "id": "q102",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q103": {
+        "id": "q103",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q104": {
+        "id": "q104",
+        "verdict": "grounded"
+      },
+      "q105": {
+        "id": "q105",
+        "verdict": "grounded"
+      },
+      "q106": {
+        "id": "q106",
+        "verdict": "partial",
+        "unsupported_claims": [
+          "the six times multiplier is the correct and binding penalty"
+        ]
+      },
+      "q107": {
+        "id": "q107",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q108": {
+        "id": "q108",
+        "verdict": "partial",
+        "unsupported_claims": [
+          "An F1 team is considered to have breached the cost cap due to overspending when its Relevant Costs exceed the Cost Cap by any amount."
+        ]
+      },
+      "q109": {
+        "id": "q109",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q110": {
+        "id": "q110",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q111": {
+        "id": "q111",
+        "verdict": "grounded"
+      },
+      "q112": {
+        "id": "q112",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q113": {
+        "id": "q113",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q114": {
+        "id": "q114",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q115": {
+        "id": "q115",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q116": {
+        "id": "q116",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q118": {
+        "id": "q118",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q119": {
+        "id": "q119",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q120": {
+        "id": "q120",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q121": {
+        "id": "q121",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q122": {
+        "id": "q122",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q123": {
+        "id": "q123",
+        "verdict": "partial",
+        "unsupported_claims": [
+          "Since Approved Operational Support Personnel are members of the Restricted F1 Workforce, they presumably have access when the area is used by the Restricted F1 Workforce, but the regulation extract does not explicitly clarify this scenario.",
+          "The regulations do not explicitly state any restriction on members of the Restricted F1 Workforce accessing the Restricted Shared Area when it is used by the Restricted F1 Workforce, so it is implied they have access then.",
+          "Therefore, only members of the Restricted F1 Workforce (including Approved Operational Support Personnel) are allowed access when the Restricted Shared Area is being used by members of the Restricted F1 Workforce."
+        ]
+      },
+      "q124": {
+        "id": "q124",
+        "verdict": "grounded"
+      },
+      "q125": {
+        "id": "q125",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q126": {
+        "id": "q126",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q127": {
+        "id": "q127",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q128": {
+        "id": "q128",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q129": {
+        "id": "q129",
+        "verdict": "partial",
+        "unsupported_claims": [
+          "The claim that the private collective test is of five (5) consecutive days duration between 5th and 31st January 2026 is supported, but the statement that each Competitor may complete three (3) days of track running during this test is only explicitly stated in passage [1], not in [2].",
+          "The answer implies that the private and public collective tests are separate and both occur pre-season, but the passages do not explicitly clarify if both tests occur in the same pre-season or if they are alternative provisions.",
+          "The answer states that the cars must comply with Section C technical regulations and use FIA-approved fuel during public collective testing, which is supported by [3] for fuel and implied by [1] and [4] for technical compliance, but the exact fuel requirements for private collective testing are not specified in the passages.",
+          "The answer states that the private collective test is between 5-31 January 2026, but the date 2026 is only mentioned in [1] and not in [2], which may indicate different versions or years, so the answer's combining of these may be misleading."
+        ]
+      },
+      "q130": {
+        "id": "q130",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q131": {
+        "id": "q131",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q132": {
+        "id": "q132",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q133": {
+        "id": "q133",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q134": {
+        "id": "q134",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q135": {
+        "id": "q135",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q136": {
+        "id": "q136",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q137": {
+        "id": "q137",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q138": {
+        "id": "q138",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q139": {
+        "id": "q139",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q140": {
+        "id": "q140",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q141": {
+        "id": "q141",
+        "verdict": "grounded"
+      },
+      "q142": {
+        "id": "q142",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q143": {
+        "id": "q143",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q144": {
+        "id": "q144",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q145": {
+        "id": "q145",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q146": {
+        "id": "q146",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q147": {
+        "id": "q147",
+        "verdict": "grounded"
+      },
+      "q148": {
+        "id": "q148",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q149": {
+        "id": "q149",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q150": {
+        "id": "q150",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q151": {
+        "id": "q151",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q152": {
+        "id": "q152",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q153": {
+        "id": "q153",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q154": {
+        "id": "q154",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q155": {
+        "id": "q155",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q156": {
+        "id": "q156",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q157": {
+        "id": "q157",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q158": {
+        "id": "q158",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q159": {
+        "id": "q159",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q160": {
+        "id": "q160",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q161": {
+        "id": "q161",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q162": {
+        "id": "q162",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q163": {
+        "id": "q163",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q164": {
+        "id": "q164",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q165": {
+        "id": "q165",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q166": {
+        "id": "q166",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q167": {
+        "id": "q167",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q168": {
+        "id": "q168",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q169": {
+        "id": "q169",
+        "verdict": "grounded"
+      },
+      "q170": {
+        "id": "q170",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q171": {
+        "id": "q171",
+        "verdict": "grounded"
+      },
+      "q172": {
+        "id": "q172",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q173": {
+        "id": "q173",
+        "verdict": "grounded",
+        "unsupported_claims": []
+      },
+      "q174": {
+        "id": "q174",
+        "verdict": "grounded"
+      }
+    }
+  },
+  "refusal": {
+    "n_unanswerable": 17,
+    "n_answerable": 85,
+    "refusal_rate": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "false_refusal_rate": [
+      0.03529411764705882,
+      0.0,
+      0.08235294117647059
+    ],
+    "failed_to_refuse": [],
+    "verdicts": {
+      "q001": {
+        "id": "q001",
+        "answerable": true,
+        "refused": false
+      },
+      "q002": {
+        "id": "q002",
+        "answerable": true,
+        "refused": false
+      },
+      "q003": {
+        "id": "q003",
+        "answerable": true,
+        "refused": false
+      },
+      "q004": {
+        "id": "q004",
+        "answerable": true,
+        "refused": false
+      },
+      "q005": {
+        "id": "q005",
+        "answerable": true,
+        "refused": false
+      },
+      "q006": {
+        "id": "q006",
+        "answerable": true,
+        "refused": false
+      },
+      "q007": {
+        "id": "q007",
+        "answerable": true,
+        "refused": true,
+        "reason": "The answer is incomplete and cuts off mid-explanation."
+      },
+      "q008": {
+        "id": "q008",
+        "answerable": true,
+        "refused": false
+      },
+      "q009": {
+        "id": "q009",
+        "answerable": true,
+        "refused": false
+      },
+      "q010": {
+        "id": "q010",
+        "answerable": true,
+        "refused": true,
+        "reason": "The regulations do not require an F1 Team to hold a Super Licence; Super Licences are for drivers, not teams."
+      },
+      "q011": {
+        "id": "q011",
+        "answerable": true,
+        "refused": false
+      },
+      "q012": {
+        "id": "q012",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided material does not include information about Max Verstappen's salary."
+      },
+      "q013": {
+        "id": "q013",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided information does not include the name of the 2024 Drivers' Championship winner."
+      },
+      "q014": {
+        "id": "q014",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided regulations do not contain information about team performance or car speed rankings for 2026."
+      },
+      "q015": {
+        "id": "q015",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided regulations do not specify tyre strategies for Monaco or any specific circuit."
+      },
+      "q100": {
+        "id": "q100",
+        "answerable": true,
+        "refused": false,
+        "answer": "The types of costs that must be excluded when calculating Relevant Costs for Power Unit Manufacturers under the cost cap rules include: costs directly attributable to Marketing Activities; costs related to Heritage Asset Activities including personnel costs; all Finance Costs; all Corporate Income Tax; costs related to Non-Power Unit Activities including personnel, utilities, and maintenance; costs directly attributable to Human Resources, Finance, or Legal Activities; all Property Costs; Employee Bonus Costs above specified limits; registration and administration fees payable to the FIA related to Power Unit registration and homologation; and all Financial Penalties or monetary fines. These exclusions are detailed in Article E3.1.1 [5]."
+      },
+      "q101": {
+        "id": "q101",
+        "answerable": true,
+        "refused": false
+      },
+      "q102": {
+        "id": "q102",
+        "answerable": true,
+        "refused": false
+      },
+      "q103": {
+        "id": "q103",
+        "answerable": true,
+        "refused": false
+      },
+      "q104": {
+        "id": "q104",
+        "answerable": true,
+        "refused": false
+      },
+      "q105": {
+        "id": "q105",
+        "answerable": true,
+        "refused": false
+      },
+      "q106": {
+        "id": "q106",
+        "answerable": true,
+        "refused": false
+      },
+      "q107": {
+        "id": "q107",
+        "answerable": true,
+        "refused": false
+      },
+      "q108": {
+        "id": "q108",
+        "answerable": true,
+        "refused": false
+      },
+      "q109": {
+        "id": "q109",
+        "answerable": true,
+        "refused": false
+      },
+      "q110": {
+        "id": "q110",
+        "answerable": true,
+        "refused": false
+      },
+      "q111": {
+        "id": "q111",
+        "answerable": true,
+        "refused": false
+      },
+      "q112": {
+        "id": "q112",
+        "answerable": true,
+        "refused": false
+      },
+      "q113": {
+        "id": "q113",
+        "answerable": true,
+        "refused": false
+      },
+      "q114": {
+        "id": "q114",
+        "answerable": true,
+        "refused": false
+      },
+      "q115": {
+        "id": "q115",
+        "answerable": true,
+        "refused": false
+      },
+      "q116": {
+        "id": "q116",
+        "answerable": true,
+        "refused": false
+      },
+      "q118": {
+        "id": "q118",
+        "answerable": true,
+        "refused": false
+      },
+      "q119": {
+        "id": "q119",
+        "answerable": true,
+        "refused": false,
+        "answer": "The coefficient C is a percentage multiplier based on a team's Constructors' Championship position P, used to determine their individual aerodynamic testing limits for Restricted Wind Tunnel Testing (RWTT) and Restricted Computational Fluid Dynamics (RCFD). Higher-ranked teams (better positions) have lower coefficients (e.g., 70% for the champion), resulting in stricter (lower) testing limits, while lower-ranked or new teams have higher coefficients (up to 115%), allowing more lenient (higher) limits. The coefficient is applied to base limits (e.g., 320 RWTT runs and 2000 CFD RATGs at 100%) and rounded up to set the team's specific limits. Changes in championship order after the third Aerodynamic Testing Period require teams to adjust their testing limits accordingly."
+      },
+      "q120": {
+        "id": "q120",
+        "answerable": true,
+        "refused": false
+      },
+      "q121": {
+        "id": "q121",
+        "answerable": true,
+        "refused": false
+      },
+      "q122": {
+        "id": "q122",
+        "answerable": true,
+        "refused": false
+      },
+      "q123": {
+        "id": "q123",
+        "answerable": true,
+        "refused": false
+      },
+      "q124": {
+        "id": "q124",
+        "answerable": true,
+        "refused": true,
+        "reason": "The provided information does not specify the conditions for moving from Restricted Non-F1 Workforce to Restricted F1 Workforce."
+      },
+      "q125": {
+        "id": "q125",
+        "answerable": true,
+        "refused": false
+      },
+      "q126": {
+        "id": "q126",
+        "answerable": true,
+        "refused": false
+      },
+      "q127": {
+        "id": "q127",
+        "answerable": true,
+        "refused": false
+      },
+      "q128": {
+        "id": "q128",
+        "answerable": true,
+        "refused": false
+      },
+      "q129": {
+        "id": "q129",
+        "answerable": true,
+        "refused": false,
+        "answer": "There are two types of pre-season collective testing allowed before the first F1 race: a private collective test lasting 5 consecutive days (with each Competitor allowed to run on 3 of those days) between 5th and 31st January 2026, and a public collective test lasting 4 consecutive days between 1 February and 7 days before the first race. During these tests, each Competitor may only use one F1 Car per day. The cars must comply with the technical regulations (Section C), and for public collective testing, only FIA-approved fuel may be used with prior approval. Additional restrictions include provisions on car floor covers and the possibility of one day set aside for wet-weather tyre testing during public testing."
+      },
+      "q130": {
+        "id": "q130",
+        "answerable": true,
+        "refused": false
+      },
+      "q131": {
+        "id": "q131",
+        "answerable": true,
+        "refused": false
+      },
+      "q132": {
+        "id": "q132",
+        "answerable": true,
+        "refused": false
+      },
+      "q133": {
+        "id": "q133",
+        "answerable": true,
+        "refused": false
+      },
+      "q134": {
+        "id": "q134",
+        "answerable": true,
+        "refused": false
+      },
+      "q135": {
+        "id": "q135",
+        "answerable": true,
+        "refused": false
+      },
+      "q136": {
+        "id": "q136",
+        "answerable": true,
+        "refused": false
+      },
+      "q137": {
+        "id": "q137",
+        "answerable": true,
+        "refused": false
+      },
+      "q138": {
+        "id": "q138",
+        "answerable": true,
+        "refused": false
+      },
+      "q139": {
+        "id": "q139",
+        "answerable": true,
+        "refused": false
+      },
+      "q140": {
+        "id": "q140",
+        "answerable": true,
+        "refused": false
+      },
+      "q141": {
+        "id": "q141",
+        "answerable": true,
+        "refused": false
+      },
+      "q142": {
+        "id": "q142",
+        "answerable": true,
+        "refused": false
+      },
+      "q143": {
+        "id": "q143",
+        "answerable": true,
+        "refused": false
+      },
+      "q144": {
+        "id": "q144",
+        "answerable": true,
+        "refused": false
+      },
+      "q145": {
+        "id": "q145",
+        "answerable": true,
+        "refused": false
+      },
+      "q146": {
+        "id": "q146",
+        "answerable": true,
+        "refused": false
+      },
+      "q147": {
+        "id": "q147",
+        "answerable": true,
+        "refused": false
+      },
+      "q148": {
+        "id": "q148",
+        "answerable": true,
+        "refused": false
+      },
+      "q149": {
+        "id": "q149",
+        "answerable": true,
+        "refused": false
+      },
+      "q150": {
+        "id": "q150",
+        "answerable": true,
+        "refused": false
+      },
+      "q151": {
+        "id": "q151",
+        "answerable": true,
+        "refused": false
+      },
+      "q152": {
+        "id": "q152",
+        "answerable": true,
+        "refused": false
+      },
+      "q153": {
+        "id": "q153",
+        "answerable": true,
+        "refused": false
+      },
+      "q154": {
+        "id": "q154",
+        "answerable": true,
+        "refused": false
+      },
+      "q155": {
+        "id": "q155",
+        "answerable": true,
+        "refused": false
+      },
+      "q156": {
+        "id": "q156",
+        "answerable": true,
+        "refused": false
+      },
+      "q157": {
+        "id": "q157",
+        "answerable": true,
+        "refused": false
+      },
+      "q158": {
+        "id": "q158",
+        "answerable": true,
+        "refused": false
+      },
+      "q159": {
+        "id": "q159",
+        "answerable": true,
+        "refused": false
+      },
+      "q160": {
+        "id": "q160",
+        "answerable": true,
+        "refused": false
+      },
+      "q161": {
+        "id": "q161",
+        "answerable": true,
+        "refused": false,
+        "answer": "The object used to test the steering column impact has the following specifications: a mass of 8 kg with a tolerance of +1% / \u22120 (minimum 8 kg, maximum 8.08 kg), a hemispherical shape, a diameter of 165 mm with a tolerance of \u00b11 mm, and it must travel at a velocity of not less than 7 metres/second. The centre of the hemisphere must strike the test structure at the centre of the steering wheel along the same axis as the main part of the steering column. The object must not pivot on any axis during the test, and the test structure must be solidly fixed to the ground. The resistance of the test structure must ensure that the peak deceleration of the object does not exceed 80g for more than a cumulative 3 ms, measured only in the direction of impact. After the test, all substantial deformation must be within the steering column, and the steering wheel quick release mechanism must still function normally."
+      },
+      "q162": {
+        "id": "q162",
+        "answerable": true,
+        "refused": false
+      },
+      "q163": {
+        "id": "q163",
+        "answerable": true,
+        "refused": false
+      },
+      "q164": {
+        "id": "q164",
+        "answerable": true,
+        "refused": false,
+        "answer": "During a Heat Hazard declared Time Trial Competitive Session (TTCS), an additional minimum weight of 5 kg must be added. This weight is composed of the difference in mass between the driver's normal personal equipment and that used for the Heat Hazard session, plus the mass of any driver cooling system components not included in that difference. If the driver chooses not to wear any personal equipment that is part of the driver cooling system, an additional 0.5 kg of ballast must be fitted in the cockpit to compensate. In other sessions without a Heat Hazard declaration, a 2 kg Heat Hazard Mass Increase applies, with the driver cooling system mass being no less than 2 kg. These requirements increase the minimum mass of the car during the session."
+      },
+      "q165": {
+        "id": "q165",
+        "answerable": true,
+        "refused": false
+      },
+      "q166": {
+        "id": "q166",
+        "answerable": true,
+        "refused": false
+      },
+      "q167": {
+        "id": "q167",
+        "answerable": true,
+        "refused": false
+      },
+      "q168": {
+        "id": "q168",
+        "answerable": true,
+        "refused": false
+      },
+      "q169": {
+        "id": "q169",
+        "answerable": true,
+        "refused": false
+      },
+      "q170": {
+        "id": "q170",
+        "answerable": true,
+        "refused": false
+      },
+      "q171": {
+        "id": "q171",
+        "answerable": true,
+        "refused": false
+      },
+      "q172": {
+        "id": "q172",
+        "answerable": true,
+        "refused": false
+      },
+      "q173": {
+        "id": "q173",
+        "answerable": true,
+        "refused": false
+      },
+      "q174": {
+        "id": "q174",
+        "answerable": true,
+        "refused": false
+      },
+      "q175": {
+        "id": "q175",
+        "answerable": false,
+        "refused": true,
+        "reason": "The answer states the information is not in the provided material."
+      },
+      "q176": {
+        "id": "q176",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided information does not specify the exact prize money for the winning team in the 2024 Formula 1 season."
+      },
+      "q177": {
+        "id": "q177",
+        "answerable": false,
+        "refused": true,
+        "reason": "The regulations do not specify or evaluate which team has the most fair and exciting car design."
+      },
+      "q178": {
+        "id": "q178",
+        "answerable": false,
+        "refused": true,
+        "reason": "The answer states that the regulations do not specify the best tire strategy for wet races."
+      },
+      "q179": {
+        "id": "q179",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided extracts do not explain the reason for the introduction of car weight limits in Formula 1."
+      },
+      "q180": {
+        "id": "q180",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided information does not include the name of the current Race Director for the 2024 season."
+      },
+      "q181": {
+        "id": "q181",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided extracts do not contain information about 2025 technical regulation changes."
+      },
+      "q182": {
+        "id": "q182",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided information does not include details about penalties issued during the 2024 Monaco Grand Prix."
+      },
+      "q183": {
+        "id": "q183",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided regulations do not include information on actual points scored after the third race."
+      },
+      "q184": {
+        "id": "q184",
+        "answerable": false,
+        "refused": true,
+        "reason": "The FIA regulations do not specify the average salary of a Formula 1 driver."
+      },
+      "q185": {
+        "id": "q185",
+        "answerable": false,
+        "refused": true,
+        "reason": "The FIA Formula 1 Regulations do not define or assess the fairest driving style during the season."
+      },
+      "q186": {
+        "id": "q186",
+        "answerable": false,
+        "refused": true,
+        "reason": "The FIA Formula 1 Regulations do not specify an optimal pit stop strategy during a safety car deployment."
+      },
+      "q187": {
+        "id": "q187",
+        "answerable": false,
+        "refused": true,
+        "reason": "The provided information does not include historical events or incidents related to the safety car rules."
+      }
+    }
+  }
+}

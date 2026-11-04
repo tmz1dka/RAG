@@ -77,7 +77,7 @@ def main() -> int:
                 continue
             if not row["k"].startswith("t1:keyword:"):
                 continue
-            qid = row["k"].rsplit(":", 1)[-1].split(".")[0]
+            qid = row["k"].rsplit(":", 1)[-1].split(".")[1]
             entry = next((g for g in gold if g["id"] == qid), None)
             if not entry:
                 continue
