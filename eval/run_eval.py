@@ -145,6 +145,17 @@ class Cache:
             handle.write(json.dumps({"k": key, "v": value}, ensure_ascii=False) + "\n")
 
 
+def qkey(entry: dict) -> str:
+    """Cache key component that changes when the question text changes.
+
+    Keying on the id alone would silently reuse a stale answer after a
+    question is reworded - exactly what happens during gold-set review.
+    """
+
+    digest = hashlib.sha256(entry["question"].encode("utf-8")).hexdigest()[:8]
+    return f"{entry['id']}.{digest}"
+
+
 def run_concurrent(
     items: list[Any], worker: Callable[[Any], Any], concurrency: int, label: str
 ) -> list[Any]:
@@ -259,7 +270,7 @@ def test_retrieval(
     results: dict[str, Any] = {}
     for mode in RETRIEVAL_MODES:
         def worker(entry: dict, mode: str = mode) -> dict:
-            key = f"t1:{mode}:{top_k}:{entry['id']}"
+            key = f"t1:{mode}:{top_k}:{qkey(entry)}"
             hit = cache.get(key)
             if hit is None:
                 articles = retrieve(app, entry["question"], mode, top_k)
@@ -309,7 +320,7 @@ def answer_all(
     """Generate an answer for every question through the real pipeline."""
 
     def worker(entry: dict) -> dict:
-        key = f"ans:{top_k}:{entry['id']}"
+        key = f"ans:{top_k}:{qkey(entry)}"
         hit = cache.get(key)
         if hit is not None:
             return {"id": entry["id"], **hit}
@@ -350,7 +361,7 @@ def test_groundedness(
     print(f"\nTEST 3 - groundedness ({len(answerable)} answerable questions)")
 
     def worker(entry: dict) -> dict:
-        key = f"t3:{entry['id']}"
+        key = f"t3:{qkey(entry)}"
         verdict = cache.get(key)
         if verdict is None:
             row = answers[entry["id"]]
@@ -393,7 +404,7 @@ def test_refusal(
     print(f"\nTEST 4 - unanswerable handling ({len(scored)} questions)")
 
     def worker(entry: dict) -> dict:
-        key = f"t4:{entry['id']}"
+        key = f"t4:{qkey(entry)}"
         verdict = cache.get(key)
         if verdict is None:
             row = answers[entry["id"]]
