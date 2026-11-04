@@ -72,6 +72,18 @@ def load_answers() -> dict[str, dict]:
 
 def build(sample: int) -> int:
     results = latest_results()
+
+    # Carry over verdicts already given, and flag any row whose evidence has
+    # changed since it was reviewed so it can be checked again rather than
+    # silently kept.
+    previous: dict[str, dict] = {}
+    if WORKSHEET.exists():
+        for line in WORKSHEET.open(encoding="utf-8"):
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            previous[row["id"]] = row
     gold = {
         json.loads(l)["id"]: json.loads(l)
         for l in GOLD_PATH.open(encoding="utf-8")
@@ -92,7 +104,11 @@ def build(sample: int) -> int:
                 "question": entry.get("question", ""),
                 "gold_articles": entry.get("gold_articles", []),
                 "answer": answer.get("answer", ""),
-                "passages": answer.get("context", "")[:4000],
+                # Never truncate. A reviewer shown a cut-off passage set will
+                # mark answers unsupported for citing text that is in fact
+                # there - which is exactly what happened on the first pass and
+                # produced six spurious disagreements out of seven.
+                "passages": answer.get("context", ""),
                 "judge_verdict": verdict.get("verdict"),
                 "judge_notes": verdict.get("unsupported_claims", []),
                 "_instruction": (
@@ -128,11 +144,32 @@ def build(sample: int) -> int:
             }
         )
 
+    recheck = 0
+    for row in rows:
+        old = previous.get(row["id"])
+        if not old:
+            continue
+        row["your_verdict"] = old.get("your_verdict", "")
+        if old.get("your_note"):
+            row["your_note"] = old["your_note"]
+        # Evidence the reviewer actually saw, versus what this build shows.
+        seen = old.get("passages", old.get("answer", ""))
+        now = row.get("passages", row.get("answer", ""))
+        if row["your_verdict"] and len(now) > len(seen):
+            row["_recheck"] = (
+                f"Evidence was truncated when you reviewed this "
+                f"({len(seen)} of {len(now)} chars shown). Please look again."
+            )
+            recheck += 1
+
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     with WORKSHEET.open("w", encoding="utf-8") as handle:
         for row in rows:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
+    if recheck:
+        print(f"  {recheck} row(s) flagged _recheck: you reviewed them against "
+              "truncated evidence.")
     by_test = Counter(r["test"] for r in rows)
     missing = sum(1 for r in rows if not r["answer"])
     print(f"Worksheet: {WORKSHEET}")
@@ -174,6 +211,20 @@ def score() -> int:
     print(f"{len(filled)} of {len(rows)} rows reviewed")
     if not filled:
         print("Nothing to score yet.")
+        return 1
+
+    # A verdict given against incomplete evidence is not a verdict. Scoring
+    # anyway would produce a confident kappa from a known-bad sample.
+    stale = [r for r in rows if r.get("_recheck") and str(r.get("your_verdict", "")).strip()]
+    if stale:
+        print(
+            f"\n{len(stale)} row(s) were reviewed against truncated evidence and "
+            "must be checked again before this can be scored:"
+        )
+        for row in stale:
+            print(f"  {row['id']}  (you said {row['your_verdict']})")
+        print("\nRe-read those rows, correct your_verdict if it changes, then "
+              "delete their _recheck field.")
         return 1
 
     exit_code = 0
