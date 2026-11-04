@@ -1,0 +1,47 @@
+{"id": "q001", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q002", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q003", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q004", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q005", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q006", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q007", "test": "groundedness", "judge_verdict": "partial", "judge_unsupported_claims": ["The points for the top 10 positions in each case are as follows: ... (the table with dashes indicating no points awarded for that position in that column)"], "your_verdict": "", "agree": ""}
+{"id": "q008", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q009", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q010", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q011", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q100", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q101", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q102", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q103", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q104", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q105", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q106", "test": "groundedness", "judge_verdict": "partial", "judge_unsupported_claims": ["The penalty applied is six times the value of the total Consideration incurred for non-compliant workforce as stated in passage [1], but passage [2] states three times the value, indicating conflicting information without clear resolution in the passages. The answer claims passage [1] is the most recent and authoritative, but this is not supported by the passages provided."], "your_verdict": "", "agree": ""}
+{"id": "q107", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q108", "test": "groundedness", "judge_verdict": "partial", "judge_unsupported_claims": ["An F1 team is considered to have breached the cost cap due to overspending when its Relevant Costs exceed the Cost Cap by any amount."], "your_verdict": "", "agree": ""}
+{"id": "q109", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q110", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q111", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q112", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q113", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q114", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q115", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q116", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q117", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q118", "test": "groundedness", "judge_verdict": "grounded", "judge_unsupported_claims": [], "your_verdict": "", "agree": ""}
+{"id": "q012", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The provided information does not include details about Max Verstappen's salary.", "your_verdict": "", "agree": ""}
+{"id": "q013", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The provided information does not include the winner of the 2024 Drivers' Championship.", "your_verdict": "", "agree": ""}
+{"id": "q014", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The provided regulations do not contain information about team performance or car speed in 2026.", "your_verdict": "", "agree": ""}
+{"id": "q015", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The provided regulations do not specify tyre strategies for Monaco or any specific circuit.", "your_verdict": "", "agree": ""}
+{"id": "q175", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The provided information does not include details about individual driver records or statistics.", "your_verdict": "", "agree": ""}
+{"id": "q176", "test": "refusal", "judge_verdict": "answered", "judge_reason": "", "your_verdict": "", "agree": ""}
+{"id": "q177", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The regulations do not specify or rank teams based on fairness or excitement of car design.", "your_verdict": "", "agree": ""}
+{"id": "q178", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The answer states the regulations do not specify the best tire strategy for wet races.", "your_verdict": "", "agree": ""}
+{"id": "q179", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The provided extracts do not explicitly state the reason for the car weight limit regulation.", "your_verdict": "", "agree": ""}
+{"id": "q180", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The provided information does not specify the name of the current Race Director for the 2024 Formula 1 season.", "your_verdict": "", "agree": ""}
+{"id": "q181", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The provided extracts do not specify any changes to the 2025 Formula 1 technical regulations.", "your_verdict": "", "agree": ""}
+{"id": "q182", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The provided information does not include details on penalties issued during the 2024 Monaco Grand Prix.", "your_verdict": "", "agree": ""}
+{"id": "q183", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The provided regulations do not include actual points standings or race results.", "your_verdict": "", "agree": ""}
+{"id": "q184", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The FIA regulations do not provide information on the average salary of a Formula 1 driver.", "your_verdict": "", "agree": ""}
+{"id": "q185", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The FIA Formula 1 Regulations do not specify or award a title for the fairest driving style during the season.", "your_verdict": "", "agree": ""}
+{"id": "q186", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The regulations do not specify an optimal pit stop strategy during a Safety Car deployment.", "your_verdict": "", "agree": ""}
+{"id": "q187", "test": "refusal", "judge_verdict": "refused", "judge_reason": "The provided material does not include historical context or incidents leading to the current safety car rules.", "your_verdict": "", "agree": ""}
