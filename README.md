@@ -1,120 +1,202 @@
-# Olympics 2026 RAG Assistant
+# FIA Formula 1 Regulations Assistant
 
-A Retrieval-Augmented Generation (RAG) project focused on the **2026 Winter Olympics in Italy (Milano Cortina 2026)**.
+Ask questions about the 2026 Formula 1 rulebook and get answers that **cite the
+article they came from** — or a refusal when the regulations do not cover the
+question.
 
-The app takes a question, retrieves relevant chunks from Azure AI Search, and asks Azure OpenAI to answer using only that retrieved context.
+Built on Azure OpenAI and Azure AI Search over the six published FIA regulation
+documents (553 pages), with article-level chunking and a measured evaluation
+suite.
 
-## Why I built this
-
-I wanted a practical RAG project that is easy to explain and easy to demo on GitHub.
-
-Olympics information changes over time and is spread across many pages (venues, schedules, ceremonies, relay updates). A RAG setup helps keep answers grounded in your indexed sources instead of relying on model memory.
-
-## Why this is useful
-
-- It gives source-grounded answers with visible citations.
-- It is a good real-world template for "chat with your documents."
-- It can be expanded later (more documents, better chunking, UI, evaluation).
-
-## Azure resources used
-
-This project uses three Azure services:
-
-1. `Azure OpenAI`
-   - Endpoint and key
-   - One chat deployment for answer generation
-   - One embedding deployment for vector search
-2. `Azure AI Search`
-   - Vector-capable index containing Olympics document chunks
-   - Hybrid retrieval (keyword + vector)
-3. `Azure Storage (Blob)`
-   - Stores the original PDF files used as source material
-
-## OpenAI deployments used
-
-Configured via `.env`:
-
-- `AZURE_OPENAI_CHAT_DEPLOYMENT` -> chat model deployment name
-- `AZURE_OPENAI_EMBEDDING_DEPLOYMENT` -> embedding model deployment name
-
-The app calls deployment names directly (as required by Azure OpenAI).
-
-## Environment variables
-
-Required:
-
-- `AZURE_OPENAI_ENDPOINT`
-- `AZURE_OPENAI_API_KEY`
-- `AZURE_OPENAI_CHAT_DEPLOYMENT`
-- `AZURE_OPENAI_EMBEDDING_DEPLOYMENT`
-- `AZURE_SEARCH_ENDPOINT`
-- `AZURE_SEARCH_KEY`
-- `AZURE_SEARCH_INDEX`
-
-Optional but useful:
-
-- `AZURE_OPENAI_API_VERSION` (default: `2024-10-21`)
-- `AZURE_SEARCH_SEMANTIC_CONFIG`
-- `AZURE_SEARCH_VECTOR_FIELD`
-- `AZURE_SEARCH_CONTENT_FIELD`
-- `AZURE_SEARCH_TITLE_FIELD`
-- `AZURE_SEARCH_SOURCE_FIELD`
-- `RAG_TOP_K`
-- `RAG_MAX_CONTEXT_CHARS`
-- `RAG_TEMPERATURE`
-- `RAG_MAX_OUTPUT_TOKENS`
-
-Storage-related (for data workflow):
-
-- `AZURE_STORAGE_KEY`
-- `AZURE_STORAGE_CONNECTION_STRING`
-- `AZURE_STORAGE_CONTAINER`
-
-## Project structure
-
-```text
-.
-├── app.py
-├── requirements.txt
-├── .env.example  (template, committed)
-└── .env          (your real values, local only)
 ```
+$ python app.py --query "What are the rules on track limits?"
+
+Drivers must make every reasonable effort to use the track at all times and may
+not leave the track without a justifiable reason. A driver is judged to have left
+the track if no part of the car remains in contact with it; the white lines
+defining the track edges are part of the track, but the kerbs are not
+[Article B1.8.6].
+
+Should a car leave the track it may re-join only when safe to do so and without
+gaining a lasting advantage [Article B1.8.6].
+
+Sources:
+[1] Section B [Sporting], Art. B1.8.6, p.13, Iss 09 | score=0.0331
+[2] Section B [Sporting], Art. B1.1.4, p.4,  Iss 09 | score=0.0315
+[3] Section B [Sporting], Art. B1.8.7, p.13, Iss 09 | score=0.0240
+```
+
+## Results
+
+Measured on a 102-question gold set, every rate with a bootstrap 95% confidence
+interval. At this sample size a rate is only good to roughly ±10 points, so a
+bare percentage would imply precision the data does not support.
+
+**Retrieval** — does the article that answers the question appear in the top 5?
+
+| Mode | Hit@5 | MRR |
+|---|---|---|
+| Keyword only (BM25) | 75.3%  [65.9, 84.7] | 0.630 [0.539, 0.721] |
+| **Vector only** | **98.8%**  [96.5, 100] | **0.848** [0.787, 0.903] |
+| Hybrid (keyword + vector) | 98.8%  [96.5, 100] | 0.829 [0.769, 0.885] |
+| Hybrid + semantic reranker | not measured — needs a paid Search tier | |
+
+**Answering**
+
+| Metric | Result |
+|---|---|
+| Answers fully grounded in retrieved text | 95.3%  [90.6, 98.8] |
+| Answers containing an unsupported central claim | **0%** |
+| Refuses questions the regulations cannot answer | **100%**  [100, 100] |
+| Wrongly refuses answerable questions | 3.5%  [0, 8.2] |
+
+**Read these honestly.** Vector retrieval at 98.8% is not evidence of a
+near-perfect system — it is evidence that the gold set is too easy. Most
+questions were drafted from an article's own text, so they echo its vocabulary
+and the embedding sits almost on top of the passage. The keyword/vector gap is
+the informative part; that hybrid does not beat vector is a further sign the
+questions are not hard enough. `eval/review_queue.py` ranks the questions most
+affected, and rewriting them is ongoing work.
 
 ## How it works
 
-1. Load config from `.env`
-2. Connect to Azure OpenAI and Azure AI Search
-3. Detect index fields (vector/content/title/source) automatically
-4. Embed the user question
-5. Run hybrid search in Azure AI Search
-6. Build a bounded context from top hits
-7. Ask Azure OpenAI chat model to answer from context only
-8. Print answer + source list
-
-## Run locally
-
-```bash
-cp .env.example .env   # then fill in your Azure values
-python3 -m pip install -r requirements.txt
-python3 app.py --query "Where will the opening ceremony be held?"
+```mermaid
+flowchart LR
+    A[FIA PDFs<br/>6 sections, 553pp] --> B[Blob Storage]
+    A --> C[parse_regs.py<br/>article-aware chunking]
+    C --> D[2,330 chunks<br/>365k tokens]
+    D --> E[text-embedding-3-small<br/>1536-dim]
+    E --> F[(Azure AI Search<br/>HNSW + BM25)]
+    G[Question] --> F
+    F --> H[Top-k chunks<br/>+ article metadata]
+    H --> I[gpt-4.1-mini<br/>grounded prompt]
+    I --> J[Answer + article citations]
 ```
 
-Interactive mode:
+1. **Download** the published PDFs, recording issue number, revision date and
+   SHA-256 per file. The FIA revises constantly — Section C reached **Issue 21**
+   during 2026 alone — so a citation is only meaningful against a known issue.
+2. **Parse** into article-aware chunks. Every chunk carries its section, article
+   number, page and issue.
+3. **Embed and index** into Azure AI Search with both a vector field and a
+   searchable text field, enabling keyword, vector or hybrid retrieval.
+4. **Answer** from retrieved context only, citing article numbers, and refuse
+   when the regulations do not cover the question.
 
-```bash
-python3 app.py
+### Why chunking is the hard part
+
+Split a regulation at an arbitrary character count and you return half a rule
+with no way to say which rule it was. Chunking follows document structure
+instead, which the FIA's layout makes possible: article numbers sit in a left
+gutter at x≈42, body text at x≈92, page furniture outside the y-band 40–780.
+
+Three things that are easy to get wrong and that matter:
+
+**Colour is semantic.** Each document's first page defines a legend. Pink text
+is regulation **changed in the current issue**; green is explicitly *"non-binding
+and non-regulatory"*. Those survive PDF extraction, so chunks are flagged
+accordingly — 230 changed, 43 containing non-binding text. Indexing green text
+as if it were a rule would have the assistant cite commentary as regulation.
+
+**Sparse tables lose their columns.** Plain text extraction drops blank cells, so
+the points table's 6th-place row read `6th 4 6 8` — four columns collapsed to
+three, with no way to tell which column the `4` belonged to. Tables are extracted
+structurally, blanks marked, and columns split by merged headers coalesced:
+
+```
+Position | Points
+         | Col. 1 | Col. 2 | Col. 3 | Col. 4
+         | ≥ 2L   | ≥25%   | ≥50%   | ≥75%
+1st      | 6      | 13     | 19     | 25
+6th      | (blank)| 4      | 6      | 8
 ```
 
-## Example questions
+**Article numbers repeat.** Section B's appendices restate article numbers with
+different text for alternative session formats — B2.5.2 appears on pages 24, 95
+and 100 — and B1.5.11 is *two different articles on the same page*. Chunk ids
+include page and an occurrence counter, and the parser fails loudly on any
+duplicate rather than silently overwriting regulation text.
 
-- "Which cities are hosting events in Milano Cortina 2026?"
-- "What sports are included in the 2026 Winter Olympics?"
-- "What do we know about the torch relay route?"
-- "What details are available about the opening ceremony?"
+Definitions appendices are parsed per defined term, so each is citable
+individually, e.g. `App.D1 — "Excluded Bonus Maximum Amount"`.
 
-## Notes
+Parser output is checked against the source PDFs by numeric coverage: **85.0%**
+of numeric literals in the PDFs appear in the chunks, up from 81.4% before these
+fixes. The remainder is page numbers, contents entries and footer dates.
 
-- Keep `.env` out of version control.
-- If your index field names are custom, set the `AZURE_SEARCH_*_FIELD` overrides.
-- If semantic config is not set in your search index, leave `AZURE_SEARCH_SEMANTIC_CONFIG` empty.
+## Evaluation
 
+```bash
+python eval/validate_gold_set.py          # schema + every label exists in the index
+python eval/run_eval.py --tests 1,3,4     # retrieval, groundedness, refusal
+python eval/review_queue.py               # questions most in need of rewording
+```
+
+Design decisions worth knowing:
+
+- **Questions are generated from article text, never by querying the retrieval
+  system.** Generating from retrieval would be circular — selecting for
+  questions the system already answers, and inflating Hit@5.
+- **Answers are generated through the real application class**, not a
+  reimplementation, so the numbers describe what the CLI actually does.
+- **Refusal is paired with false-refusal.** Without it, a system that refuses
+  everything would score 100%.
+- **Results cache on question text and corpus fingerprint**, so editing a
+  question or reparsing the corpus invalidates exactly what it should.
+- Judge verdicts export to `eval/results/handcheck.jsonl` for manual agreement
+  checking — an LLM judge is only worth quoting once it agrees with a human on a
+  sample.
+
+## Setup
+
+Requires an Azure subscription with Azure OpenAI, Azure AI Search and a storage
+account.
+
+```bash
+python3.13 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+cp .env.example .env     # then fill in your Azure values
+```
+
+```bash
+python scripts/download_regs.py     # fetch the PDFs (not committed; FIA copyright)
+python scripts/upload_to_blob.py    # store the sources
+python scripts/parse_regs.py        # chunk them
+python scripts/create_index.py      # build the index
+python scripts/ingest.py            # embed and load
+```
+
+```bash
+python app.py --query "What is the cost cap?" --doc-type financial_teams
+python app.py                       # interactive
+```
+
+`--doc-type` restricts retrieval to one section; `--article B1.8` restricts to an
+article prefix.
+
+## Limitations
+
+- **The gold set is too easy**, as described above. The headline retrieval
+  numbers will fall — and become more honest — as questions are rewritten.
+- **The LLM judge is unvalidated.** Groundedness rests on a judge whose
+  agreement with a human has not yet been measured on the 30-item sample.
+- **Front matter is not indexed** — page-one colour legends and Section A's
+  preamble. Several labelling approaches produced worse citations than omission,
+  so it is excluded rather than cited wrongly.
+- **Structured F1 data is deliberately absent.** Vector retrieval cannot count or
+  aggregate; "how many races did X win" belongs in a database, not an embedding
+  index. Putting results data behind a vector index is a common mistake this
+  project avoids on purpose.
+- **No semantic reranker.** It requires a paid Search tier, and Azure AI Search
+  cannot change tier after creation.
+- **Index storage is at 44.8 MB of the 50 MB free-tier cap**, which constrains
+  further experiments such as a chunk-size sweep.
+
+## Stack
+
+Python 3.13 · Azure OpenAI (`text-embedding-3-small`, `gpt-4.1-mini`) ·
+Azure AI Search (HNSW vectors + BM25) · Azure Blob Storage · PyMuPDF · tiktoken ·
+NumPy
+
+Corpus: FIA 2026 Formula 1 Regulations, Sections A–F. The PDFs are FIA copyright
+and are not redistributed here; `scripts/download_regs.py` fetches them from
+fia.com and records a manifest so the corpus version is reproducible.
