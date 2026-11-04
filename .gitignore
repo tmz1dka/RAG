@@ -6,3 +6,6 @@ __pycache__/
 # Source regulation PDFs are FIA copyright — reproduce them with
 # scripts/download_regs.py instead of committing them.
 data/
+
+# Drafting intermediate — regenerate with eval/draft_questions.py
+eval/candidates.jsonl
