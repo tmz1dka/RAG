@@ -16,3 +16,6 @@ eval/results/*.log
 
 # Exported deep-dive PDF — personal, not part of the project
 *.pdf
+
+# Reviewer backup of the hand-check worksheet
+eval/handcheck.backup-*.jsonl

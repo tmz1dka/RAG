@@ -47,11 +47,38 @@ bare percentage would imply precision the data does not support.
 |---|---|
 | Answers fully grounded in retrieved text | 96.5%  [91.8%, 100.0%] |
 | Answers containing an unsupported central claim | **0%** |
-| Refuses questions the regulations cannot answer | **100%**  [100, 100] |
+| Refuses questions the regulations cannot answer | **94.1%**  [82.4%, 100.0%] |
 | Wrongly refuses answerable questions | 9.4%  [3.5%, 16.5%] |
-| Citation precision (cited article supports the claim) | **98.6%**  [96.5%, 100.0%] |
+| Citation precision (cited article supports the claim) † | **98.6%**  [96.5%, 100.0%] |
 | Answers whose every citation holds up | 97.4%  [93.6%, 100.0%] |
 | Fabricated citations | **0 of 178** |
+
+### The judge, validated
+
+Groundedness and refusal are scored by an LLM judge, so all 47 of its verdicts
+were checked by hand against the question, the answer and the passages it saw.
+
+| | Result |
+|---|---|
+| Groundedness agreement | 29/30 = **97%**, Cohen's kappa **0.65** (substantial) |
+| Refusal agreement | 16/17 = 94%, kappa degenerate (one label) |
+
+Kappa is reported beside raw agreement because raw agreement flatters a lopsided
+sample: on verdicts that are 95% one label, always answering that label scores
+95% while demonstrating nothing.
+
+**The review changed a headline number.** The judge scored refusal at 100%; human
+review found one answer that opens by declining and then supplies substantive
+strategy content anyway. That is a hedged answer, not a refusal. Since all 17
+unanswerable questions were checked, **94.1% is a measured rate, not an
+estimate** — and the figure above is the corrected one.
+
+On groundedness the judge proved slightly *stricter* than the human (93.3% vs
+96.7% on the same 30 items), so the 96.5% full-set figure is if anything
+conservative.
+
+† **Citation precision has not been validated this way.** It uses a separate
+judge prompt that was never hand-checked, so it remains a judge's opinion.
 
 **Accuracy against context size and cost** — one query per k, not one query sliced.
 
@@ -251,11 +278,12 @@ article prefix.
 - **The gold set is machine-written.** Rewording cut lexical leakage from 60% to
   32% mean overlap, but the questions were still generated rather than authored
   by a domain expert. Ten still sit above 50% overlap.
-- **The LLM judge is unvalidated.** Groundedness and citation precision both
-  rest on a judge whose agreement with a human has not yet been measured.
-  `eval/handcheck.py build` produces the worksheet and `score` reports Cohen's
-  kappa; until that is run, both figures are a judge's opinion rather than a
-  measurement.
+- **Citation precision rests on an unvalidated judge.** Groundedness and refusal
+  were hand-checked (kappa 0.65, substantial), but citation precision uses a
+  separate judge prompt that has not been. Run `eval/handcheck.py` after
+  extending it to cover test 5 before quoting 98.6% unqualified.
+- **The refusal sample is 17 questions.** 94.1% carries a confidence interval of
+  [82.4%, 100%]; it is a census of those 17, not a precise population estimate.
 - **39 of 167 citations went unjudged** in test 5 — the judge returned no
   verdict for them. They are excluded from the rate rather than assumed either
   way, so that figure covers 128 citations, not all of them.
