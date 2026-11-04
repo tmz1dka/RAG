@@ -13,3 +13,6 @@ eval/candidates.jsonl
 # Eval working cache — regenerable, resumes interrupted runs
 eval/results/cache.jsonl
 eval/results/*.log
+
+# Exported deep-dive PDF — personal, not part of the project
+*.pdf
