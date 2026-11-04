@@ -173,6 +173,19 @@ Design decisions worth knowing:
   reimplementation, so the numbers describe what the CLI actually does.
 - **Refusal is paired with false-refusal.** Without it, a system that refuses
   everything would score 100%.
+- **The top-k sweep issues one query per k**, not one query at max(k) sliced
+  down. Hybrid fusion depends on how many vector neighbours were requested, so a
+  top-20 result cut to 5 is not what the system returns when asked for 5 —
+  slicing understated Hit@5 by 8 points.
+- **Latency is measured sequentially and uncached**, because concurrency
+  distorts per-request latency under a shared rate limit and a cached answer
+  measures nothing.
+- **Citation precision separates fabrication from lack of support.** A citation
+  naming an article that was never retrieved is a different failure from one
+  naming a real passage that does not say what the answer claims; an article the
+  retrieved text itself cross-references is neither.
+- **Unmatched judge verdicts are excluded and counted**, never scored as
+  failures. Scoring them as unsupported once turned a 99% result into 9%.
 - **Results cache on question text and corpus fingerprint**, so editing a
   question or reparsing the corpus invalidates exactly what it should.
 - Judge verdicts export to `eval/results/handcheck.jsonl` for manual agreement
@@ -209,8 +222,15 @@ article prefix.
 
 - **The gold set is too easy**, as described above. The headline retrieval
   numbers will fall — and become more honest — as questions are rewritten.
-- **The LLM judge is unvalidated.** Groundedness rests on a judge whose
-  agreement with a human has not yet been measured on the 30-item sample.
+- **The LLM judge is unvalidated.** Groundedness and citation precision both
+  rest on a judge whose agreement with a human has not yet been measured on the
+  30-item sample. Until that is done they are a judge's opinion, not a
+  measurement.
+- **39 of 167 citations went unjudged** in test 5 — the judge returned no
+  verdict for them. They are excluded from the rate rather than assumed either
+  way, so that figure covers 128 citations, not all of them.
+- **Token prices are hard-coded constants** in `eval/run_eval.py`. The
+  cost-per-query figure is only as current as those rates.
 - **Front matter is not indexed** — page-one colour legends and Section A's
   preamble. Several labelling approaches produced worse citations than omission,
   so it is excluded rather than cited wrongly.
