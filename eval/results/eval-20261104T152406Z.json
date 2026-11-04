@@ -1,0 +1,210 @@
+{
+  "run_at": "2026-11-04T15:24:00+00:00",
+  "index": "f1-regs-2026",
+  "chat_deployment": "gpt-4o-mini",
+  "embedding_deployment": "text-embedding-3-small",
+  "top_k": 5,
+  "bootstrap_resamples": 2000,
+  "gold_set_size": 10,
+  "answer_coverage": {
+    "generated": 10,
+    "expected": 10
+  },
+  "citation_precision": {
+    "n_answers": 7,
+    "n_citations": 13,
+    "citation_precision": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "answers_fully_supported": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fabricated": 0,
+    "unjudged": 3,
+    "answers_without_citation": 0,
+    "per_question": {
+      "q001": {
+        "id": "q001",
+        "cites": [
+          "C4.1"
+        ],
+        "retrieved": [
+          "C4.1",
+          "C4.2",
+          "C5.17.9",
+          "C4.5.2",
+          "B3.2.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C4.1",
+            "supported": true,
+            "note": "Article C4.1 explicitly states the minimum mass during Qualifying sessions is 726kg plus Nominal Tyre Mass and that car mass must not be less than the Minimum Mass at all times."
+          }
+        ]
+      },
+      "q002": {
+        "id": "q002",
+        "cites": [
+          "B1.8.6"
+        ],
+        "retrieved": [
+          "B1.8.6",
+          "B1.8.7",
+          "B1.8.8",
+          "B4.1.1",
+          "B5.1.6"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B1.8.6",
+            "supported": true,
+            "note": "The article explicitly states the criteria for a driver being judged to have left the track, including the status of white lines and kerbs."
+          }
+        ]
+      },
+      "q003": {
+        "id": "q003",
+        "cites": [
+          "D4.1.2"
+        ],
+        "retrieved": [
+          "App.E1",
+          "App.D1",
+          "D4.1.2",
+          "D8.2.1",
+          "D8.1.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "D4.1.2",
+            "supported": true,
+            "note": "Article D4.1.2 explicitly defines the Cost Cap amount and the conditions for adjustment based on the number of Competitions."
+          }
+        ]
+      },
+      "q004": {
+        "id": "q004",
+        "cites": [
+          "B3.6.1",
+          "B3.1.6",
+          "B3.6.3"
+        ],
+        "retrieved": [
+          "B3.6.1",
+          "B3.1.6",
+          "B3.6.2",
+          "B3.6.3",
+          "B9.5.5"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B3.6.1",
+            "supported": true,
+            "note": "Article states only officials charged with supervision may enter parc ferm\u00e9."
+          },
+          {
+            "article": "B3.1.6",
+            "supported": true,
+            "note": "Article states appointed officials are responsible for parc ferm\u00e9 operation and authorised to give instructions to Competitors."
+          },
+          {
+            "article": "B3.6.3",
+            "supported": true,
+            "note": "Article permits max three team personnel per car for specific tasks and states parc ferm\u00e9 must be secured against unauthorised access."
+          }
+        ]
+      },
+      "q005": {
+        "id": "q005",
+        "cites": [
+          "B8.2",
+          "B8.2.8",
+          "E8"
+        ],
+        "retrieved": [
+          "B8.2.8",
+          "B8.2.3",
+          "B8.2.3",
+          "E9.1.1",
+          "E8.2.6"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B8.2.8",
+            "supported": true,
+            "note": "Article B8.2.8 explicitly details the grid place penalties for drivers using more Power Unit elements than permitted, matching the answer's description."
+          },
+          {
+            "article": "E8.2.6",
+            "supported": true,
+            "note": "Article E8.2.6 discusses penalties for Power Unit Manufacturers, not drivers, supporting the claim that these do not specify driver penalties."
+          },
+          {
+            "article": "E9.1.1",
+            "supported": true,
+            "note": "Article E9.1.1 outlines financial and sporting penalties for Power Unit Manufacturers, not driver penalties, supporting the answer's claim."
+          }
+        ]
+      },
+      "q006": {
+        "id": "q006",
+        "cites": [
+          "C10.7.6",
+          "C2.3.1"
+        ],
+        "retrieved": [
+          "C2.3.1",
+          "C5.17.6",
+          "C12.5.4",
+          "C10.9.1",
+          "C3.4.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "C2.3.1",
+            "supported": true,
+            "note": "The article explicitly states the maximum width limit as no part of the car may lie more than 950mm from the plane Y=0, excluding tyres and wheel rims."
+          }
+        ]
+      },
+      "q008": {
+        "id": "q008",
+        "cites": [
+          "D10.3.2",
+          "D10.3.1"
+        ],
+        "retrieved": [
+          "D10.3.2",
+          "D10.3.1",
+          "E8.3.2",
+          "E8.3.1",
+          "D10.3.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "D10.3.2",
+            "supported": true,
+            "note": "Article states that the Panel shall impose a Financial Penalty and any other appropriate Minor Sporting Penalties for a Minor Overspend Breach by an F1 Team."
+          },
+          {
+            "article": "D10.3.1",
+            "supported": true,
+            "note": "Article defines Minor Overspend Breach for an F1 Team as Relevant Costs exceeding the Cost Cap by less than 2%, either initially reported or after review."
+          }
+        ]
+      }
+    }
+  }
+}

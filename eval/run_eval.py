@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import time
 from collections import defaultdict
@@ -37,6 +38,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
 import numpy as np
+import tiktoken
 from azure.search.documents.models import VectorizedQuery
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -210,7 +212,9 @@ def run_concurrent(
     return results
 
 
-def call_judge(app: F1RegsRAG, system: str, user: str, retries: int = 6) -> dict:
+def call_judge(
+    app: F1RegsRAG, system: str, user: str, retries: int = 6, max_tokens: int = 400
+) -> dict:
     """Call the chat model for a judgement, backing off on throttling."""
 
     delay = 3.0
@@ -223,7 +227,7 @@ def call_judge(app: F1RegsRAG, system: str, user: str, retries: int = 6) -> dict
                     {"role": "user", "content": user},
                 ],
                 temperature=0.0,  # a judge must be reproducible
-                max_tokens=400,
+                max_tokens=max_tokens,
                 response_format={"type": "json_object"},
             )
             return json.loads(response.choices[0].message.content or "{}")
@@ -467,6 +471,345 @@ def test_refusal(
 # --------------------------------------------------------------------------
 
 
+# --------------------------------------------------------------------------
+# tests 5, 6 and 7: citation precision, top-k sweep, latency and cost
+
+# USD per 1M tokens. Verify against your own Azure pricing page before quoting
+# these figures anywhere: rates differ by region and change over time.
+PRICE_PER_MTOK = {
+    "embedding": 0.02,   # text-embedding-3-small
+    "chat_in": 0.40,     # gpt-4.1-mini input
+    "chat_out": 1.60,    # gpt-4.1-mini output
+}
+
+# Article references as they appear in answers: B1.8.6, C13.4.1, App.D1.
+#
+# Two forms are accepted: anything introduced by "Article"/"Art.", and any
+# bare reference carrying a dot. A bare dotless token is NOT a citation -
+# "F1" would match one, and these answers are full of "F1 Team" and "F1 Car".
+CITATION_LABELLED_RE = re.compile(
+    r"(?:Articles?|Art\.)\s+((?:App\.)?[A-F]\d{1,2}(?:\.\d{1,3})*)", re.IGNORECASE
+)
+CITATION_BARE_RE = re.compile(
+    r"\b(App\.[A-F]\d{1,2}|[A-F]\d{1,2}(?:\.\d{1,3})+)\b"
+)
+
+
+def norm_article(value: str) -> str:
+    """Normalise an article reference so both sides of a comparison agree.
+
+    The judge echoes articles in its own style - "Article B1.8.6", "b1.8.6",
+    a trailing full stop - so raw string equality against the extractor's
+    output silently fails and every citation scores as unsupported.
+    """
+
+    text = re.sub(r"^(?:Articles?|Art\.)\s*", "", str(value).strip(), flags=re.IGNORECASE)
+    return text.strip(" .,;:()[]").upper()
+
+CITATION_SYSTEM = """You check whether each article cited in an answer actually \
+supports the claim attributed to it.
+
+You are given the source passages (each labelled with its article number) and an \
+answer that cites article numbers. For every article the answer cites, decide \
+whether that specific article's text supports what the answer attributes to it.
+
+Judge support, not correctness about Formula 1. If the answer's claim is true but \
+that article does not say it, the citation is unsupported.
+
+The "article" field must be the ARTICLE NUMBER exactly as written, such as \
+"B1.8.6", "C13.4.1" or "App.D1". Never the bracketed passage index such as \
+"1" or "[3]" - those identify passages, not articles.
+
+Reply with JSON only:
+{"citations": [{"article": "B1.8.6", "supported": true, "note": "short reason"}]}"""
+
+
+def cited_articles(answer: str) -> list[str]:
+    """Article numbers an answer cites, in order, de-duplicated."""
+
+    seen: list[str] = []
+    for match in CITATION_LABELLED_RE.findall(answer) + CITATION_BARE_RE.findall(answer):
+        if match not in seen:
+            seen.append(match)
+    return seen
+
+
+def test_citation_precision(
+    app: F1RegsRAG, gold: list[dict], answers: dict[str, dict],
+    concurrency: int, cache: Cache, resamples: int,
+) -> dict:
+    """Test 5 - does each cited article actually contain the claim?
+
+    Two distinct failures are separated, because they mean different things:
+    a fabricated citation names an article that was never retrieved, while an
+    unsupported one names a real retrieved article that does not say what the
+    answer claims. The first is the more serious.
+    """
+
+    scored = [q for q in gold if q["answerable"] and q["id"] in answers]
+    print(f"\nTEST 5 - citation precision ({len(scored)} answerable questions)")
+
+    def worker(entry: dict) -> dict:
+        row = answers[entry["id"]]
+        cites = cited_articles(row["answer"])
+        retrieved = set(row["articles"])
+        # The regulations cross-reference heavily, and relaying a pointer the
+        # source itself makes ("in accordance with Article B8.2.2") is not a
+        # fabrication. Only an article that is neither retrieved nor named
+        # anywhere in the retrieved text is provenance the model invented.
+        fabricated = [
+            c for c in cites if c not in retrieved and c not in row["context"]
+        ]
+
+        if not cites:
+            return {"id": entry["id"], "cites": [], "retrieved": row["articles"],
+                    "fabricated": [], "verdicts": []}
+
+        key = f"t5:{qkey(entry)}"
+        judged = cache.get(key)
+        if judged is None:
+            judged = call_judge(
+                app,
+                CITATION_SYSTEM,
+                f"PASSAGES:\n{row['context']}\n\nANSWER:\n{row['answer']}",
+                max_tokens=900,
+            )
+            cache.put(key, judged)
+        return {
+            "id": entry["id"],
+            "cites": cites,
+            "retrieved": row["articles"],
+            "fabricated": fabricated,
+            "verdicts": judged.get("citations", []),
+        }
+
+    rows = run_concurrent(scored, worker, concurrency, "citations")
+    rows = [r for r in rows if isinstance(r, dict) and "cites" in r]
+
+    # Per-citation outcomes, pooled across answers.
+    per_citation: list[float] = []
+    per_answer: list[float] = []
+    total_cites = fabricated_count = unjudged = 0
+
+    for row in rows:
+        if not row["cites"]:
+            continue
+        verdicts: dict[str, Any] = {}
+        for verdict in row["verdicts"]:
+            label = str(verdict.get("article", "")).strip(" []")
+            # The judge sometimes answers with the bracketed passage index the
+            # answer used rather than the article number; map it back.
+            if label.isdigit() and 1 <= int(label) <= len(row["retrieved"]):
+                label = row["retrieved"][int(label) - 1]
+            verdicts[norm_article(label)] = verdict.get("supported")
+        fabricated = {norm_article(a) for a in row["fabricated"]}
+        outcomes: list[float] = []
+
+        for article in row["cites"]:
+            key = norm_article(article)
+            total_cites += 1
+            if key in fabricated:
+                fabricated_count += 1
+                outcomes.append(0.0)
+                continue
+            if key not in verdicts:
+                # The judge said nothing about this citation; counting it
+                # either way would invent a result.
+                unjudged += 1
+                continue
+            outcomes.append(1.0 if verdicts[key] else 0.0)
+
+        per_citation.extend(outcomes)
+        if outcomes:
+            per_answer.append(1.0 if all(outcomes) else 0.0)
+
+    cite_ci = bootstrap_ci(per_citation, resamples)
+    answer_ci = bootstrap_ci(per_answer, resamples)
+    uncited = sum(1 for r in rows if not r["cites"])
+
+    print(f"\n  citations found         {total_cites}")
+    if unjudged:
+        print(f"  not judged              {unjudged} (excluded from the rate)")
+    print(f"  citation precision      {fmt(*cite_ci)}")
+    print(f"  answers fully supported {fmt(*answer_ci)}")
+    print(f"  fabricated citations    {fabricated_count} "
+          f"({fabricated_count / total_cites:.1%} of citations)" if total_cites else "")
+    if uncited:
+        print(f"  answers citing nothing  {uncited}")
+
+    return {
+        "n_answers": len(rows),
+        "n_citations": total_cites,
+        "citation_precision": list(cite_ci),
+        "answers_fully_supported": list(answer_ci),
+        "fabricated": fabricated_count,
+        "unjudged": unjudged,
+        "answers_without_citation": uncited,
+        "per_question": {r["id"]: r for r in rows},
+    }
+
+
+def test_topk_sweep(
+    app: F1RegsRAG, gold: list[dict], ks: list[int], concurrency: int,
+    cache: Cache, resamples: int, encoder,
+) -> dict:
+    """Test 6 - retrieval accuracy against context size and cost.
+
+    Uses retrieval only. Hit@k and MRR need no generation, and the context
+    token count at each k gives the input cost directly, so the whole sweep
+    costs embeddings rather than completions.
+    """
+
+    answerable = [q for q in gold if q["answerable"]]
+    largest = max(ks)
+    print(f"\nTEST 6 - top-k sweep, k in {ks} ({len(answerable)} questions)")
+
+    def worker(entry: dict) -> dict:
+        # One query per k, not one query at max(k) sliced down. Hybrid search
+        # fuses keyword and vector rankings, and the fusion depends on how many
+        # vector neighbours were requested - so a top-20 result sliced to 5 is
+        # not what the system returns when asked for 5. Slicing understated
+        # Hit@5 by 8 points against the figure test 1 measures directly.
+        vector: Optional[list[float]] = None
+        per_k: dict[str, dict] = {}
+
+        for k in ks:
+            key = f"t6:k{k}:{qkey(entry)}"
+            hit = cache.get(key)
+            if hit is None:
+                if vector is None:
+                    vector = app._embed_query(entry["question"])
+                docs = list(
+                    app.search_client.search(
+                        search_text=entry["question"],
+                        top=k,
+                        select=["article", "content"],
+                        vector_queries=[
+                            VectorizedQuery(
+                                vector=vector,
+                                fields=app.cfg.search_vector_field,
+                                k_nearest_neighbors=k,
+                            )
+                        ],
+                    )
+                )
+                hit = {
+                    "articles": [d["article"] for d in docs],
+                    "tokens": sum(len(encoder.encode(d["content"] or "")) for d in docs),
+                }
+                cache.put(key, hit)
+            per_k[str(k)] = hit
+
+        return {"id": entry["id"], "gold": entry["gold_articles"], "per_k": per_k}
+
+    rows = run_concurrent(answerable, worker, concurrency, "sweep    ")
+    rows = [r for r in rows if isinstance(r, dict) and "per_k" in r]
+
+    out: dict[str, Any] = {}
+    print(f"\n  {'k':>3} {'HIT@k':<22} {'MRR':<22} {'CTX TOK':>8} {'$/1k q':>9}")
+    for k in ks:
+        hits, rrs, toks = [], [], []
+        for row in rows:
+            hit = row["per_k"][str(k)]
+            h, rr = score_retrieval(hit["articles"], row["gold"])
+            hits.append(h)
+            rrs.append(rr)
+            toks.append(hit["tokens"])
+        hit_ci = bootstrap_ci(hits, resamples)
+        mrr_ci = bootstrap_ci(rrs, resamples)
+        mean_tok = float(np.mean(toks)) if toks else 0.0
+        # Input cost only: prompt grows with k, the answer does not.
+        cost_1k = mean_tok * PRICE_PER_MTOK["chat_in"] / 1_000_000 * 1000
+        out[str(k)] = {
+            "hit_at_k": list(hit_ci),
+            "mrr": list(mrr_ci),
+            "mean_context_tokens": mean_tok,
+            "usd_per_1k_queries_input": cost_1k,
+        }
+        print(f"  {k:>3} {fmt(*hit_ci):<22} {fmt(*mrr_ci, pct=False):<22} "
+              f"{mean_tok:>8.0f} {cost_1k:>9.2f}")
+    return out
+
+
+def test_latency_cost(
+    app: F1RegsRAG, gold: list[dict], top_k: int, sample: int, encoder
+) -> dict:
+    """Test 7 - end-to-end latency and cost per query.
+
+    Deliberately sequential and uncached: concurrency inflates per-request
+    latency under a shared rate limit, and a cached answer would measure
+    nothing. Stages mirror the order app.ask uses, so the total is the latency
+    a user actually experiences.
+    """
+
+    questions = [q["question"] for q in gold][:sample]
+    print(f"\nTEST 7 - latency and cost ({len(questions)} queries, sequential, uncached)")
+
+    stages: dict[str, list[float]] = {"embed": [], "search": [], "generate": [], "total": []}
+    tokens = {"embed": 0, "chat_in": 0, "chat_out": 0}
+
+    for index, question in enumerate(questions, 1):
+        t0 = time.perf_counter()
+        embed_response = app.openai_client.embeddings.create(
+            model=app.cfg.azure_openai_embedding_deployment, input=question
+        )
+        vector = embed_response.data[0].embedding
+        tokens["embed"] += embed_response.usage.total_tokens
+        t1 = time.perf_counter()
+
+        hits = app._search_hybrid(question, top_k=top_k)
+        t2 = time.perf_counter()
+
+        context = app._build_context(hits, max_chars=app.cfg.default_max_context_chars)
+        chat = app.openai_client.chat.completions.create(
+            model=app.cfg.azure_openai_chat_deployment,
+            messages=[
+                {"role": "system", "content": "Answer from the context only."},
+                {"role": "user", "content": f"Question:\n{question}\n\nContext:\n{context}"},
+            ],
+            temperature=app.cfg.default_temperature,
+            max_tokens=app.cfg.default_max_output_tokens,
+        )
+        tokens["chat_in"] += chat.usage.prompt_tokens
+        tokens["chat_out"] += chat.usage.completion_tokens
+        t3 = time.perf_counter()
+
+        stages["embed"].append(t1 - t0)
+        stages["search"].append(t2 - t1)
+        stages["generate"].append(t3 - t2)
+        stages["total"].append(t3 - t0)
+        print(f"  {index}/{len(questions)}  {t3 - t0:.2f}s", end="\r", flush=True)
+
+    n = len(questions)
+    summary: dict[str, Any] = {"n": n, "sequential": True, "stages": {}}
+    print(f"\n\n  {'STAGE':<10} {'p50':>8} {'p95':>8} {'mean':>8}")
+    for name, values in stages.items():
+        arr = np.asarray(values)
+        row = {
+            "p50_s": float(np.percentile(arr, 50)),
+            "p95_s": float(np.percentile(arr, 95)),
+            "mean_s": float(arr.mean()),
+        }
+        summary["stages"][name] = row
+        print(f"  {name:<10} {row['p50_s']:>7.2f}s {row['p95_s']:>7.2f}s {row['mean_s']:>7.2f}s")
+
+    cost = (
+        tokens["embed"] * PRICE_PER_MTOK["embedding"]
+        + tokens["chat_in"] * PRICE_PER_MTOK["chat_in"]
+        + tokens["chat_out"] * PRICE_PER_MTOK["chat_out"]
+    ) / 1_000_000
+    summary["tokens_per_query"] = {k: v / n for k, v in tokens.items()}
+    summary["usd_per_query"] = cost / n
+    summary["usd_per_1k_queries"] = cost / n * 1000
+    summary["pricing_usd_per_mtok"] = PRICE_PER_MTOK
+
+    print(f"\n  tokens/query   embed {tokens['embed'] / n:.0f}  "
+          f"in {tokens['chat_in'] / n:.0f}  out {tokens['chat_out'] / n:.0f}")
+    print(f"  cost/query     ${cost / n:.5f}   (${cost / n * 1000:.2f} per 1,000 queries)")
+    print("  pricing is a constant in this file - verify against your Azure rates")
+    return summary
+
+
 def export_for_handcheck(results: dict, path: Path, sample: int = 30) -> None:
     """Write judge verdicts for manual review.
 
@@ -509,7 +852,16 @@ def export_for_handcheck(results: dict, path: Path, sample: int = 30) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tests", default="1,3,4", help="Comma-separated: 1,3,4")
+    parser.add_argument("--tests", default="1,3,4", help="Comma-separated: 1,3,4,5,6,7")
+    parser.add_argument(
+        "--ks", default="1,3,5,10,20", help="Test 6: k values to sweep."
+    )
+    parser.add_argument(
+        "--latency-sample",
+        type=int,
+        default=25,
+        help="Test 7: queries to time. Runs sequentially and uncached.",
+    )
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--bootstrap", type=int, default=10000)
     parser.add_argument("--concurrency", type=int, default=4)
@@ -551,7 +903,18 @@ def main() -> int:
             app, gold, args.top_k, args.concurrency, cache, args.bootstrap
         )
 
-    if {"3", "4"} & tests:
+    if "6" in tests:
+        results["topk_sweep"] = test_topk_sweep(
+            app,
+            gold,
+            [int(k) for k in args.ks.split(",") if k.strip()],
+            args.concurrency,
+            cache,
+            args.bootstrap,
+            tiktoken.get_encoding("cl100k_base"),
+        )
+
+    if {"3", "4", "5"} & tests:
         print(f"\nGenerating answers ({len(gold)} questions)")
         answers = answer_all(app, gold, args.top_k, args.concurrency, cache)
         results["answer_coverage"] = {"generated": len(answers), "expected": len(gold)}
@@ -573,6 +936,16 @@ def main() -> int:
             results["refusal"] = test_refusal(
                 app, gold, answers, args.concurrency, cache, args.bootstrap
             )
+        if "5" in tests:
+            results["citation_precision"] = test_citation_precision(
+                app, gold, answers, args.concurrency, cache, args.bootstrap
+            )
+
+    if "7" in tests:
+        results["latency_cost"] = test_latency_cost(
+            app, gold, args.top_k, args.latency_sample,
+            tiktoken.get_encoding("cl100k_base"),
+        )
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")

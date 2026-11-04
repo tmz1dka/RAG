@@ -1,0 +1,190 @@
+{
+  "run_at": "2026-11-04T15:23:20+00:00",
+  "index": "f1-regs-2026",
+  "chat_deployment": "gpt-4o-mini",
+  "embedding_deployment": "text-embedding-3-small",
+  "top_k": 5,
+  "bootstrap_resamples": 2000,
+  "gold_set_size": 10,
+  "answer_coverage": {
+    "generated": 10,
+    "expected": 10
+  },
+  "citation_precision": {
+    "n_answers": 8,
+    "n_citations": 15,
+    "citation_precision": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "answers_fully_supported": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fabricated": 0,
+    "unjudged": 14,
+    "answers_without_citation": 0,
+    "per_question": {
+      "q001": {
+        "id": "q001",
+        "cites": [
+          "C4.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "1",
+            "supported": true,
+            "note": "Article C4.1 explicitly states the minimum mass during Qualifying sessions is 726kg plus Nominal Tyre Mass."
+          }
+        ]
+      },
+      "q002": {
+        "id": "q002",
+        "cites": [
+          "B1.8.6"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "B1.8.6",
+            "supported": true,
+            "note": "The article explicitly states the criteria for a driver being judged to have left the track, including the role of white lines and kerbs."
+          }
+        ]
+      },
+      "q003": {
+        "id": "q003",
+        "cites": [
+          "D4.1.2"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "3",
+            "supported": true,
+            "note": "Article D4.1.2 explicitly defines the Cost Cap amount and the conditions for adjustment based on the number of Competitions."
+          }
+        ]
+      },
+      "q004": {
+        "id": "q004",
+        "cites": [
+          "B3.6.1",
+          "B3.1.6",
+          "B3.6.3"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "1",
+            "supported": true,
+            "note": "Article B3.6.1 states only officials charged with supervision may enter the parc ferm\u00e9."
+          },
+          {
+            "article": "2",
+            "supported": true,
+            "note": "Article B3.1.6 states officials are responsible for parc ferm\u00e9 operation and authorised to give instructions to Competitors."
+          },
+          {
+            "article": "4",
+            "supported": true,
+            "note": "Article B3.6.3 permits up to three team personnel per car for specific tasks and states parc ferm\u00e9 is secured against unauthorised access."
+          }
+        ]
+      },
+      "q005": {
+        "id": "q005",
+        "cites": [
+          "B8.2",
+          "B8.2.8",
+          "E8"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "1",
+            "supported": true
+          },
+          {
+            "article": "4",
+            "supported": true,
+            "note": "Article 4 describes penalties for Power Unit Manufacturers, not drivers using more Power Unit elements."
+          },
+          {
+            "article": "5",
+            "supported": true,
+            "note": "Article 5 relates to penalties for Power Unit Manufacturers, not driver grid penalties."
+          }
+        ]
+      },
+      "q006": {
+        "id": "q006",
+        "cites": [
+          "C10.7.6",
+          "C2.3.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "1",
+            "supported": true,
+            "note": "Article C2.3.1 explicitly states the maximum width limit of 950mm from plane Y=0 excluding tyres and wheel rims."
+          }
+        ]
+      },
+      "q007": {
+        "id": "q007",
+        "cites": [
+          "A2.2.1",
+          "A2.1.4"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "1",
+            "supported": true,
+            "note": "Article 1 details the points awarded for a race based on laps completed and final classification, matching the answer's description."
+          },
+          {
+            "article": "4",
+            "supported": true,
+            "note": "Article 4 states that points for tied positions are shared equally, as the answer claims."
+          },
+          {
+            "article": "2",
+            "supported": true,
+            "note": "Article 2 explains the awarding of Drivers' and Constructors' Championships and tie-break rules, supporting the answer's statements."
+          },
+          {
+            "article": "3",
+            "supported": true,
+            "note": "Article 3 describes the sprint points system and the 50% completion rule, supporting the answer's claim about sprints not affecting main race points."
+          }
+        ]
+      },
+      "q008": {
+        "id": "q008",
+        "cites": [
+          "D10.3.2",
+          "D10.3.1"
+        ],
+        "fabricated": [],
+        "verdicts": [
+          {
+            "article": "1",
+            "supported": true,
+            "note": "Article states that for a Minor Overspend Breach, the Panel shall impose a Financial Penalty and other Minor Sporting Penalties."
+          },
+          {
+            "article": "2",
+            "supported": true,
+            "note": "Article defines Minor Overspend Breach as Relevant Costs exceeding Cost Cap by less than 2%, either initially reported or after review."
+          }
+        ]
+      }
+    }
+  }
+}

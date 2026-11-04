@@ -49,6 +49,38 @@ bare percentage would imply precision the data does not support.
 | Answers containing an unsupported central claim | **0%** |
 | Refuses questions the regulations cannot answer | **100%**  [100, 100] |
 | Wrongly refuses answerable questions | 3.5%  [0, 8.2] |
+| Citation precision (cited article supports the claim) | **99.2%**  [97.7, 100] |
+| Answers whose every citation holds up | 98.7%  [96.0, 100] |
+| Fabricated citations | 1 of 167 (0.6%) |
+
+**Accuracy against context size and cost** — one query per k, not one query sliced.
+
+| k | Hit@k | MRR | Context tokens | USD / 1k queries |
+|---|---|---|---|---|
+| 1 | 75.3% [65.9, 83.5] | 0.753 | 204 | $0.08 |
+| 3 | 94.1% [88.2, 98.8] | **0.833** | 600 | $0.24 |
+| 5 | 98.8% [96.5, 100] | 0.829 | 992 | $0.40 |
+| 10 | 100% [100, 100] | 0.814 | 2,015 | $0.81 |
+| 20 | 100% [100, 100] | 0.808 | 4,137 | $1.65 |
+
+MRR peaks at **k=3** — beyond it, extra passages add context cost and dilute
+ranking without finding anything new. Going from k=5 to k=10 buys 1.2 points of
+Hit@k for double the tokens.
+
+**Latency and cost** — 25 queries, sequential and uncached, since concurrency
+distorts per-request latency under a shared rate limit.
+
+| Stage | p50 | p95 |
+|---|---|---|
+| Embed | 0.23s | 0.62s |
+| Search | 0.44s | 1.05s |
+| Generate | 1.99s | 5.41s |
+| **Total** | **2.75s** | **6.47s** |
+
+**$0.00061 per query** ($0.61 per 1,000), at 937 input and 145 output tokens.
+Generation dominates both latency and cost; retrieval is ~25% of wall time.
+Token prices are constants in `eval/run_eval.py` — verify against current Azure
+rates before quoting them.
 
 **Read these honestly.** Vector retrieval at 98.8% is not evidence of a
 near-perfect system — it is evidence that the gold set is too easy. Most
@@ -128,7 +160,7 @@ fixes. The remainder is page numbers, contents entries and footer dates.
 
 ```bash
 python eval/validate_gold_set.py          # schema + every label exists in the index
-python eval/run_eval.py --tests 1,3,4     # retrieval, groundedness, refusal
+python eval/run_eval.py --tests 1,3,4,5,6,7   # all implemented tests
 python eval/review_queue.py               # questions most in need of rewording
 ```
 
