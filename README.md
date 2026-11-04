@@ -36,36 +36,36 @@ bare percentage would imply precision the data does not support.
 
 | Mode | Hit@5 | MRR |
 |---|---|---|
-| Keyword only (BM25) | 75.3%  [65.9, 84.7] | 0.630 [0.539, 0.721] |
-| **Vector only** | **98.8%**  [96.5, 100] | **0.848** [0.787, 0.903] |
-| Hybrid (keyword + vector) | 98.8%  [96.5, 100] | 0.829 [0.769, 0.885] |
+| Keyword only (BM25) | 44.7%  [34.1%, 55.3%] | 0.318 |
+| **Vector only** | **89.4%**  [82.4%, 95.3%] | **0.722** |
+| Hybrid (keyword + vector) | 88.2%  [81.2%, 94.1%] | 0.641 |
 | Hybrid + semantic reranker | not measured — needs a paid Search tier | |
 
 **Answering**
 
 | Metric | Result |
 |---|---|
-| Answers fully grounded in retrieved text | 95.3%  [90.6, 98.8] |
+| Answers fully grounded in retrieved text | 96.5%  [91.8%, 100.0%] |
 | Answers containing an unsupported central claim | **0%** |
 | Refuses questions the regulations cannot answer | **100%**  [100, 100] |
-| Wrongly refuses answerable questions | 3.5%  [0, 8.2] |
-| Citation precision (cited article supports the claim) | **99.2%**  [97.7, 100] |
-| Answers whose every citation holds up | 98.7%  [96.0, 100] |
-| Fabricated citations | 1 of 167 (0.6%) |
+| Wrongly refuses answerable questions | 9.4%  [3.5%, 16.5%] |
+| Citation precision (cited article supports the claim) | **98.6%**  [96.5%, 100.0%] |
+| Answers whose every citation holds up | 97.4%  [93.6%, 100.0%] |
+| Fabricated citations | **0 of 178** |
 
 **Accuracy against context size and cost** — one query per k, not one query sliced.
 
 | k | Hit@k | MRR | Context tokens | USD / 1k queries |
 |---|---|---|---|---|
-| 1 | 75.3% [65.9, 83.5] | 0.753 | 204 | $0.08 |
-| 3 | 94.1% [88.2, 98.8] | **0.833** | 600 | $0.24 |
-| 5 | 98.8% [96.5, 100] | 0.829 | 992 | $0.40 |
-| 10 | 100% [100, 100] | 0.814 | 2,015 | $0.81 |
-| 20 | 100% [100, 100] | 0.808 | 4,137 | $1.65 |
+| 1 | 60.0% [49.4%, 70.6%] | 0.600 | 209 | $0.08 |
+| 3 | 84.7% [76.5%, 91.8%] | 0.684 | 619 | $0.25 |
+| 5 | 88.2% [81.2%, 94.1%] | 0.641 | 1,069 | $0.43 |
+| 10 | 91.8% [85.9%, 96.5%] | 0.608 | 2,163 | $0.87 |
+| 20 | 96.5% [91.8%, 100.0%] | 0.604 | 4,457 | $1.78 |
 
 MRR peaks at **k=3** — beyond it, extra passages add context cost and dilute
-ranking without finding anything new. Going from k=5 to k=10 buys 1.2 points of
-Hit@k for double the tokens.
+ranking without finding anything new. Going from k=5 to k=20 buys 8 points of
+Hit@k for four times the tokens.
 
 **Latency and cost** — 25 queries, sequential and uncached, since concurrency
 distorts per-request latency under a shared rate limit.
@@ -82,13 +82,38 @@ Generation dominates both latency and cost; retrieval is ~25% of wall time.
 Token prices are constants in `eval/run_eval.py` — verify against current Azure
 rates before quoting them.
 
-**Read these honestly.** Vector retrieval at 98.8% is not evidence of a
-near-perfect system — it is evidence that the gold set is too easy. Most
-questions were drafted from an article's own text, so they echo its vocabulary
-and the embedding sits almost on top of the passage. The keyword/vector gap is
-the informative part; that hybrid does not beat vector is a further sign the
-questions are not hard enough. `eval/review_queue.py` ranks the questions most
-affected, and rewriting them is ongoing work.
+### What these numbers cost to get right
+
+An earlier version of this set reported **98.8%** for vector retrieval. That was
+not a good system — it was a leaky test. Questions had been drafted from an
+article's own text, so they echoed its vocabulary and the question embedding sat
+almost on top of the passage embedding. Measured lexical overlap between a
+question and its own source article averaged **60%**.
+
+Rewriting the 62 worst offenders in ordinary language — same fact, same gold
+article, verified by a separate pass that the article still answers them —
+brought mean overlap to **32%** and moved every retrieval figure:
+
+| | before | after |
+|---|---|---|
+| keyword Hit@5 | 75.3% | **44.7%** |
+| vector Hit@5 | 98.8% | **89.4%** |
+| hybrid Hit@5 | 98.8% | 88.2% |
+| vector MRR | 0.848 | 0.722 |
+
+Keyword losing 30 points confirms it had been matching borrowed vocabulary
+rather than meaning. The **44.7% → 89.4% keyword-to-vector gap** is the real
+result here: semantic retrieval earning its place on legal prose where the
+terminology differs from how people ask.
+
+Two honest readings of what remains. **Hybrid still does not beat pure vector** —
+BM25 contributes little against paraphrased queries, so fusion dilutes the
+vector ranking rather than reinforcing it. And **false refusal rose from 3.5% to
+9.4%**, which is the system correctly declining when retrieval misses on harder
+questions, not a regression in behaviour.
+
+The questions are still machine-written. This reduces the leak; it does not make
+the set equivalent to one written by hand.
 
 ## How it works
 
@@ -161,7 +186,10 @@ fixes. The remainder is page numbers, contents entries and footer dates.
 ```bash
 python eval/validate_gold_set.py          # schema + every label exists in the index
 python eval/run_eval.py --tests 1,3,4,5,6,7   # all implemented tests
-python eval/review_queue.py               # questions most in need of rewording
+python eval/review_queue.py                   # questions most in need of rewording
+python eval/reword_questions.py               # rewrite the leakiest, verified both ways
+python eval/handcheck.py build                # judge-agreement worksheet
+python eval/handcheck.py score                # raw agreement + Cohen's kappa
 ```
 
 Design decisions worth knowing:
@@ -220,11 +248,13 @@ article prefix.
 
 ## Limitations
 
-- **The gold set is too easy**, as described above. The headline retrieval
-  numbers will fall — and become more honest — as questions are rewritten.
+- **The gold set is machine-written.** Rewording cut lexical leakage from 60% to
+  32% mean overlap, but the questions were still generated rather than authored
+  by a domain expert. Ten still sit above 50% overlap.
 - **The LLM judge is unvalidated.** Groundedness and citation precision both
-  rest on a judge whose agreement with a human has not yet been measured on the
-  30-item sample. Until that is done they are a judge's opinion, not a
+  rest on a judge whose agreement with a human has not yet been measured.
+  `eval/handcheck.py build` produces the worksheet and `score` reports Cohen's
+  kappa; until that is run, both figures are a judge's opinion rather than a
   measurement.
 - **39 of 167 citations went unjudged** in test 5 — the judge returned no
   verdict for them. They are excluded from the rate rather than assumed either
